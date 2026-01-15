@@ -1,30 +1,31 @@
 import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, Calendar } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
 import ContactForm from "./ContactForm";
 
 const ContactSection = () => {
   return (
-    <section id="contact" className="py-20 md:py-28 relative">
+    <section id="contact" className="py-32 relative">
+      <div className="absolute inset-0 hero-glow opacity-50" />
+      
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-14"
+          className="text-center mb-16"
         >
-          <span className="text-accent font-semibold text-sm uppercase tracking-wider mb-3 block">
-            Get In Touch
-          </span>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-4">
-            Ready to get more customers?
+          <span className="text-primary font-medium mb-4 block">GET IN TOUCH</span>
+          <h2 className="font-display text-4xl md:text-6xl font-bold mb-6">
+            Ready to <span className="gradient-text">elevate</span> your online presence?
           </h2>
           <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-            Let's discuss how a strategic website can help grow your local business.
+            Let's discuss how I can help transform your business with a website that 
+            truly converts visitors into customers.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 max-w-5xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-16 max-w-5xl mx-auto">
           {/* Contact Info */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -34,59 +35,59 @@ const ContactSection = () => {
             className="space-y-8"
           >
             <div>
-              <h3 className="font-display text-2xl font-bold text-primary mb-6">Contact Information</h3>
-              <div className="space-y-4">
+              <h3 className="font-display text-2xl font-bold mb-6">Contact Information</h3>
+              <div className="space-y-6">
                 <a 
                   href="tel:914-471-0267" 
-                  className="flex items-center gap-4 group p-4 warm-card hover:border-accent/30 transition-all"
+                  className="flex items-center gap-4 group hover:text-primary transition-colors"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
-                    <Phone className="w-5 h-5 text-accent" />
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                    <Phone className="w-5 h-5 text-primary" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Phone</p>
-                    <p className="font-medium text-primary">914-471-0267</p>
+                    <p className="font-medium">914-471-0267</p>
                   </div>
                 </a>
 
                 <a 
                   href="mailto:wyattswebsites@gmail.com" 
-                  className="flex items-center gap-4 group p-4 warm-card hover:border-accent/30 transition-all"
+                  className="flex items-center gap-4 group hover:text-primary transition-colors"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-teal/10 flex items-center justify-center group-hover:bg-teal/20 transition-colors">
-                    <Mail className="w-5 h-5 text-teal" />
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                    <Mail className="w-5 h-5 text-primary" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Email</p>
-                    <p className="font-medium text-primary">wyattswebsites@gmail.com</p>
+                    <p className="font-medium">wyattswebsites@gmail.com</p>
                   </div>
                 </a>
 
-                <div className="flex items-center gap-4 p-4 warm-card">
-                  <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
                     <MapPin className="w-5 h-5 text-primary" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Location</p>
-                    <p className="font-medium text-primary">Westchester County, NY</p>
+                    <p className="font-medium">Westchester County, NY</p>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Process Steps */}
-            <div className="pt-6 border-t border-border">
-              <h4 className="font-display text-lg font-semibold text-primary mb-5">Simple Process</h4>
+            <div className="pt-8 border-t border-border/50">
+              <h4 className="font-display text-lg font-semibold mb-6">How It Works</h4>
               <div className="space-y-4">
                 {[
-                  { num: "01", title: "Free Audit", desc: "15-min call to review your current site" },
-                  { num: "02", title: "Custom Proposal", desc: "Tailored plan for your business goals" },
-                  { num: "03", title: "Design & Launch", desc: "Your new site live in 2-4 weeks" },
+                  { num: "01", title: "Discovery", desc: "We discuss your vision and goals" },
+                  { num: "02", title: "Design", desc: "I create your custom website" },
+                  { num: "03", title: "Launch", desc: "Your site goes live and converts" },
                 ].map((step) => (
                   <div key={step.num} className="flex items-start gap-4">
-                    <span className="font-display text-xl font-bold text-accent">{step.num}</span>
+                    <span className="font-display text-xl font-bold gradient-text">{step.num}</span>
                     <div>
-                      <p className="font-semibold text-primary">{step.title}</p>
+                      <p className="font-medium">{step.title}</p>
                       <p className="text-sm text-muted-foreground">{step.desc}</p>
                     </div>
                   </div>

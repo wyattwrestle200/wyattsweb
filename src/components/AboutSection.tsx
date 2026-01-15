@@ -1,49 +1,56 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Award, Users, Target } from "lucide-react";
-import wyattPhoto from "@/assets/wyatt-photo.jpeg";
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-20 md:py-28 relative bg-secondary/30">
+    <section id="about" className="py-32 relative">
       <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left Column - Photo and Stats */}
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          {/* Left Column - Image/Visual */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="relative order-2 lg:order-1"
+            className="relative"
           >
-            <div className="relative max-w-md mx-auto lg:mx-0">
-              {/* Photo */}
-              <div className="mb-6">
-                <div className="relative rounded-2xl overflow-hidden shadow-xl">
-                  <img 
-                    src={wyattPhoto} 
-                    alt="Wyatt Gierer" 
-                    className="w-full h-auto object-cover aspect-[4/5]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
-                </div>
-              </div>
-
-              {/* Stats row */}
-              <div className="grid grid-cols-3 gap-3">
-                <div className="warm-card p-4 text-center">
-                  <Users className="w-5 h-5 text-accent mx-auto mb-2" />
-                  <div className="font-display text-lg font-bold text-primary">19k+</div>
-                  <div className="text-xs text-muted-foreground">Followers</div>
-                </div>
-                <div className="warm-card p-4 text-center">
-                  <Award className="w-5 h-5 text-teal mx-auto mb-2" />
-                  <div className="font-display text-lg font-bold text-primary">2+ yrs</div>
-                  <div className="text-xs text-muted-foreground">Experience</div>
-                </div>
-                <div className="warm-card p-4 text-center">
-                  <Target className="w-5 h-5 text-primary mx-auto mb-2" />
-                  <div className="font-display text-lg font-bold text-primary">100%</div>
-                  <div className="text-xs text-muted-foreground">Dedicated</div>
+            <div className="relative aspect-square max-w-md mx-auto">
+              {/* Background glow */}
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent rounded-3xl blur-3xl" />
+              
+              {/* Main card */}
+              <div className="relative glass-card rounded-3xl p-8 h-full flex flex-col justify-center">
+                <div className="space-y-8">
+                  {/* Stats */}
+                  <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50">
+                    <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center">
+                      <Users className="w-6 h-6 text-primary" />
+                    </div>
+                    <div>
+                      <div className="font-display text-2xl font-bold">19,000+</div>
+                      <div className="text-sm text-muted-foreground">Social Media Followers</div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50">
+                    <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center">
+                      <Award className="w-6 h-6 text-primary" />
+                    </div>
+                    <div>
+                      <div className="font-display text-2xl font-bold">Started at 13</div>
+                      <div className="text-sm text-muted-foreground">Years of Dedication</div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50">
+                    <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center">
+                      <Target className="w-6 h-6 text-primary" />
+                    </div>
+                    <div>
+                      <div className="font-display text-2xl font-bold">Driven</div>
+                      <div className="text-sm text-muted-foreground">Detail-Oriented & Hardworking</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -51,40 +58,33 @@ const AboutSection = () => {
 
           {/* Right Column - Content */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="order-1 lg:order-2"
           >
-            <span className="text-accent font-semibold text-sm uppercase tracking-wider mb-3 block">
-              About Me
-            </span>
-            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-6">
-              Hey, I'm Wyatt Gierer
+            <span className="text-primary font-medium mb-4 block">ABOUT ME</span>
+            <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">
+              Hey, I'm <span className="gradient-text">Wyatt Gierer</span>
             </h2>
             
-            <div className="space-y-5 text-muted-foreground text-base md:text-lg leading-relaxed">
+            <div className="space-y-6 text-muted-foreground text-lg leading-relaxed">
               <p>
-                I'm a detail-oriented, results-driven web designer specializing in 
-                helping local businesses establish a powerful online presence.
+                I'm a detail-oriented, driven, and hardworking senior at John Jay Cross River 
+                High School. My goal is to help businesses of any size elevate their online 
+                presence and exceed expectations.
               </p>
               
               <p>
-                I design clean, modern websites built to <span className="text-foreground font-medium">attract 
-                and convert customers</span> using strategic design and proven psychological principles.
+                I design clean, consistent, and modern websites built to attract and convert 
+                customers using strategic design and proven psychological principles.
               </p>
               
               <p>
                 Beyond web design, I've grown a social media account from{" "}
-                <span className="text-accent font-semibold">0 to 19,000 followers</span> in 
-                under two years—demonstrating my understanding of branding, 
+                <span className="text-foreground font-semibold">0 to 19,000 followers</span> in 
+                under two years, starting at age 13—demonstrating my understanding of branding, 
                 audience growth, and digital engagement.
-              </p>
-
-              <p>
-                As a senior at John Jay Cross River High School in Westchester County, NY, 
-                I bring fresh perspective and modern design sensibilities to every project.
               </p>
             </div>
 
@@ -92,7 +92,7 @@ const AboutSection = () => {
               href="#contact"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-2 mt-8 text-accent font-semibold hover:gap-3 transition-all"
+              className="inline-flex items-center gap-2 mt-8 text-primary font-semibold hover:gap-3 transition-all"
             >
               Let's work together
               <ArrowUpRight className="w-5 h-5" />

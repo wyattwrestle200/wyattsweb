@@ -19,28 +19,37 @@ const AnimatedButton = forwardRef<HTMLButtonElement, AnimatedButtonProps>(
     return (
       <motion.div
         whileHover={{ 
-          scale: 1.03,
-          y: -2,
+          scale: 1.05,
+          rotateX: -5,
+          rotateY: 5,
+          z: 20,
         }}
         whileTap={{ 
-          scale: 0.97,
+          scale: 0.95,
+          rotateX: 10,
+          rotateY: -5,
         }}
         transition={{ 
           type: "spring", 
           stiffness: 400, 
           damping: 17 
         }}
+        style={{ 
+          perspective: "1000px",
+          transformStyle: "preserve-3d",
+        }}
         className="inline-block"
       >
         <motion.div
           animate={isPressed ? {
             boxShadow: [
-              "0 0 0px hsl(var(--accent) / 0)",
-              "0 0 20px hsl(var(--accent) / 0.4)",
-              "0 0 0px hsl(var(--accent) / 0)",
+              "0 0 0px hsl(var(--primary) / 0)",
+              "0 0 30px hsl(var(--primary) / 0.6)",
+              "0 0 60px hsl(var(--primary) / 0.3)",
+              "0 0 0px hsl(var(--primary) / 0)",
             ],
           } : {}}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: 0.4 }}
           className="rounded-xl"
         >
           <Button

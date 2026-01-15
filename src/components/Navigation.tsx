@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { Button } from "./ui/button";
+import AnimatedButton from "./AnimatedButton";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -41,7 +41,6 @@ const Navigation = () => {
   };
 
   const handleGetStarted = () => {
-    setIsMobileMenuOpen(false);
     if (location.pathname !== "/") {
       navigate("/#contact");
     } else {
@@ -55,14 +54,12 @@ const Navigation = () => {
       animate={{ y: 0 }}
       transition={{ duration: 0.6 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? "bg-background/95 backdrop-blur-md shadow-sm py-3 border-b border-border" 
-          : "py-5"
+        isScrolled ? "glass-card py-3" : "py-6"
       }`}
     >
       <nav className="container mx-auto px-6 flex items-center justify-between">
-        <Link to="/" className="font-logo text-2xl md:text-3xl font-bold text-primary tracking-wide">
-          Wyatt's Web
+        <Link to="/" className="font-display text-2xl font-bold gradient-text">
+          wyattsweb
         </Link>
 
         {/* Desktop Navigation */}
@@ -72,7 +69,7 @@ const Navigation = () => {
               <Link
                 key={link.name}
                 to={link.href}
-                className="text-muted-foreground hover:text-primary transition-colors duration-300 font-medium text-sm"
+                className="text-muted-foreground hover:text-foreground transition-colors duration-300 font-medium"
               >
                 {link.name}
               </Link>
@@ -80,22 +77,21 @@ const Navigation = () => {
               <button
                 key={link.name}
                 onClick={() => handleNavClick(link.href)}
-                className="text-muted-foreground hover:text-primary transition-colors duration-300 font-medium text-sm"
+                className="text-muted-foreground hover:text-foreground transition-colors duration-300 font-medium"
               >
                 {link.name}
               </button>
             )
           ))}
-          <Button variant="hero" size="default" onClick={handleGetStarted}>
-            Free Audit
-          </Button>
+          <AnimatedButton variant="hero" size="lg" onClick={handleGetStarted}>
+            Get Started
+          </AnimatedButton>
         </div>
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden text-primary p-2"
+          className="md:hidden text-foreground"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle menu"
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -106,15 +102,15 @@ const Navigation = () => {
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden bg-card border-b border-border shadow-lg"
+          className="md:hidden glass-card mt-2 mx-4 rounded-xl p-6"
         >
-          <div className="container mx-auto px-6 py-6 flex flex-col gap-4">
+          <div className="flex flex-col gap-4">
             {navLinks.map((link) => (
               link.href.startsWith("/") ? (
                 <Link
                   key={link.name}
                   to={link.href}
-                  className="text-muted-foreground hover:text-primary transition-colors py-2 font-medium"
+                  className="text-muted-foreground hover:text-foreground transition-colors py-2"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {link.name}
@@ -123,15 +119,15 @@ const Navigation = () => {
                 <button
                   key={link.name}
                   onClick={() => handleNavClick(link.href)}
-                  className="text-muted-foreground hover:text-primary transition-colors py-2 text-left font-medium"
+                  className="text-muted-foreground hover:text-foreground transition-colors py-2 text-left"
                 >
                   {link.name}
                 </button>
               )
             ))}
-            <Button variant="hero" size="lg" className="mt-2 w-full" onClick={handleGetStarted}>
-              Get Free Audit
-            </Button>
+            <AnimatedButton variant="hero" size="lg" className="mt-2" onClick={handleGetStarted}>
+              Get Started
+            </AnimatedButton>
           </div>
         </motion.div>
       )}

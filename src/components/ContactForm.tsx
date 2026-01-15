@@ -64,7 +64,7 @@ const ContactForm = () => {
 
       toast({
         title: "Message sent!",
-        description: "Thanks for reaching out. I'll get back to you within 24 hours.",
+        description: "Thanks for reaching out. I'll get back to you soon!",
       });
 
       setFormData({ name: "", email: "", phone: "", message: "" });
@@ -87,23 +87,23 @@ const ContactForm = () => {
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
       onSubmit={handleSubmit}
-      className="warm-card p-6 md:p-8 space-y-5"
+      className="space-y-6 max-w-lg mx-auto"
     >
       <div className="space-y-2">
-        <Label htmlFor="name" className="text-primary font-medium">Name *</Label>
+        <Label htmlFor="name">Name *</Label>
         <Input
           id="name"
           name="name"
           value={formData.name}
           onChange={handleChange}
           placeholder="Your name"
-          className={`bg-background ${errors.name ? "border-destructive" : ""}`}
+          className={errors.name ? "border-destructive" : ""}
         />
         {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="email" className="text-primary font-medium">Email *</Label>
+        <Label htmlFor="email">Email *</Label>
         <Input
           id="email"
           name="email"
@@ -111,13 +111,13 @@ const ContactForm = () => {
           value={formData.email}
           onChange={handleChange}
           placeholder="your@email.com"
-          className={`bg-background ${errors.email ? "border-destructive" : ""}`}
+          className={errors.email ? "border-destructive" : ""}
         />
         {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="phone" className="text-primary font-medium">Phone (optional)</Label>
+        <Label htmlFor="phone">Phone (optional)</Label>
         <Input
           id="phone"
           name="phone"
@@ -125,20 +125,19 @@ const ContactForm = () => {
           value={formData.phone}
           onChange={handleChange}
           placeholder="(555) 123-4567"
-          className="bg-background"
         />
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="message" className="text-primary font-medium">Message *</Label>
+        <Label htmlFor="message">Message *</Label>
         <Textarea
           id="message"
           name="message"
           value={formData.message}
           onChange={handleChange}
-          placeholder="Tell me about your business and what you're looking for..."
-          rows={4}
-          className={`bg-background resize-none ${errors.message ? "border-destructive" : ""}`}
+          placeholder="Tell me about your project..."
+          rows={5}
+          className={errors.message ? "border-destructive" : ""}
         />
         {errors.message && <p className="text-sm text-destructive">{errors.message}</p>}
       </div>
@@ -162,10 +161,6 @@ const ContactForm = () => {
           </>
         )}
       </Button>
-
-      <p className="text-xs text-muted-foreground text-center">
-        I'll respond within 24 hours
-      </p>
     </motion.form>
   );
 };
