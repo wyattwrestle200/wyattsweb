@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Zap } from "lucide-react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import AnimatedButton from "./AnimatedButton";
 
@@ -58,8 +58,10 @@ const Navigation = () => {
       }`}
     >
       <nav className="container mx-auto px-6 flex items-center justify-between">
-        <Link to="/" className="font-display text-2xl font-bold gradient-text">
-          wyattsweb
+        {/* Logo - F-pattern start point */}
+        <Link to="/" className="flex items-center gap-2 font-display text-2xl font-bold">
+          <Zap className="w-6 h-6 text-primary" />
+          <span className="gradient-text">wyattsweb</span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -69,17 +71,19 @@ const Navigation = () => {
               <Link
                 key={link.name}
                 to={link.href}
-                className="text-muted-foreground hover:text-foreground transition-colors duration-300 font-medium"
+                className="text-muted-foreground hover:text-foreground transition-colors duration-300 font-medium relative group"
               >
                 {link.name}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
               </Link>
             ) : (
               <button
                 key={link.name}
                 onClick={() => handleNavClick(link.href)}
-                className="text-muted-foreground hover:text-foreground transition-colors duration-300 font-medium"
+                className="text-muted-foreground hover:text-foreground transition-colors duration-300 font-medium relative group"
               >
                 {link.name}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
               </button>
             )
           ))}
@@ -90,7 +94,7 @@ const Navigation = () => {
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden text-foreground"
+          className="md:hidden text-foreground p-2"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -110,7 +114,7 @@ const Navigation = () => {
                 <Link
                   key={link.name}
                   to={link.href}
-                  className="text-muted-foreground hover:text-foreground transition-colors py-2"
+                  className="text-muted-foreground hover:text-foreground transition-colors py-2 text-lg font-medium"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {link.name}
@@ -119,13 +123,13 @@ const Navigation = () => {
                 <button
                   key={link.name}
                   onClick={() => handleNavClick(link.href)}
-                  className="text-muted-foreground hover:text-foreground transition-colors py-2 text-left"
+                  className="text-muted-foreground hover:text-foreground transition-colors py-2 text-left text-lg font-medium"
                 >
                   {link.name}
                 </button>
               )
             ))}
-            <AnimatedButton variant="hero" size="lg" className="mt-2" onClick={handleGetStarted}>
+            <AnimatedButton variant="hero" size="lg" className="mt-4" onClick={handleGetStarted}>
               Get Started
             </AnimatedButton>
           </div>

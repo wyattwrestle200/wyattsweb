@@ -1,32 +1,38 @@
 import { motion } from "framer-motion";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin, Zap, ArrowRight } from "lucide-react";
 import ContactForm from "./ContactForm";
 
 const ContactSection = () => {
   return (
-    <section id="contact" className="py-32 relative">
-      <div className="absolute inset-0 hero-glow opacity-50" />
+    <section id="contact" className="py-32 relative overflow-hidden">
+      {/* Warm background glow */}
+      <div className="absolute inset-0 hero-glow opacity-60" />
+      <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] rounded-full bg-primary/10 blur-3xl" />
       
       <div className="container mx-auto px-6 relative z-10">
+        {/* F-Pattern: Left-aligned header with emotional trigger */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="max-w-2xl mb-16"
         >
-          <span className="text-primary font-medium mb-4 block">GET IN TOUCH</span>
+          <span className="inline-flex items-center gap-2 text-primary font-medium mb-4">
+            <Zap className="w-4 h-4" />
+            GET IN TOUCH
+          </span>
           <h2 className="font-display text-4xl md:text-6xl font-bold mb-6">
             Ready to <span className="gradient-text">elevate</span> your online presence?
           </h2>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+          <p className="text-muted-foreground text-lg">
             Let's discuss how I can help transform your business with a website that 
             truly converts visitors into customers.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-16 max-w-5xl mx-auto">
-          {/* Contact Info */}
+        <div className="grid lg:grid-cols-2 gap-16 max-w-5xl">
+          {/* Left: Contact Info (F-pattern primary focus) */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -36,46 +42,50 @@ const ContactSection = () => {
           >
             <div>
               <h3 className="font-display text-2xl font-bold mb-6">Contact Information</h3>
-              <div className="space-y-6">
-                <a 
+              <div className="space-y-5">
+                <motion.a 
                   href="tel:914-471-0267" 
-                  className="flex items-center gap-4 group hover:text-primary transition-colors"
+                  className="flex items-center gap-4 group p-4 rounded-xl bg-secondary/30 border border-border hover:border-primary/30 transition-all"
+                  whileHover={{ x: 5 }}
                 >
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                     <Phone className="w-5 h-5 text-primary" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Phone</p>
-                    <p className="font-medium">914-471-0267</p>
+                    <p className="font-semibold text-lg">914-471-0267</p>
                   </div>
-                </a>
+                  <ArrowRight className="w-5 h-5 text-muted-foreground ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                </motion.a>
 
-                <a 
+                <motion.a 
                   href="mailto:wyattswebsites@gmail.com" 
-                  className="flex items-center gap-4 group hover:text-primary transition-colors"
+                  className="flex items-center gap-4 group p-4 rounded-xl bg-secondary/30 border border-border hover:border-primary/30 transition-all"
+                  whileHover={{ x: 5 }}
                 >
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                     <Mail className="w-5 h-5 text-primary" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Email</p>
-                    <p className="font-medium">wyattswebsites@gmail.com</p>
+                    <p className="font-semibold text-lg">wyattswebsites@gmail.com</p>
                   </div>
-                </a>
+                  <ArrowRight className="w-5 h-5 text-muted-foreground ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                </motion.a>
 
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary/30 border border-border">
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
                     <MapPin className="w-5 h-5 text-primary" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Location</p>
-                    <p className="font-medium">Westchester County, NY</p>
+                    <p className="font-semibold text-lg">Westchester County, NY</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Process Steps */}
+            {/* Process Steps - Building trust */}
             <div className="pt-8 border-t border-border/50">
               <h4 className="font-display text-lg font-semibold mb-6">How It Works</h4>
               <div className="space-y-4">
@@ -83,23 +93,35 @@ const ContactSection = () => {
                   { num: "01", title: "Discovery", desc: "We discuss your vision and goals" },
                   { num: "02", title: "Design", desc: "I create your custom website" },
                   { num: "03", title: "Launch", desc: "Your site goes live and converts" },
-                ].map((step) => (
-                  <div key={step.num} className="flex items-start gap-4">
-                    <span className="font-display text-xl font-bold gradient-text">{step.num}</span>
+                ].map((step, index) => (
+                  <motion.div 
+                    key={step.num} 
+                    className="flex items-start gap-4"
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: index * 0.1 }}
+                  >
+                    <span className="font-display text-2xl font-bold gradient-text">{step.num}</span>
                     <div>
-                      <p className="font-medium">{step.title}</p>
+                      <p className="font-semibold">{step.title}</p>
                       <p className="text-sm text-muted-foreground">{step.desc}</p>
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
           </motion.div>
 
-          {/* Contact Form */}
-          <div>
+          {/* Right: Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
             <ContactForm />
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
