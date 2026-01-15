@@ -33,7 +33,7 @@ const Navigation = () => {
     >
       <nav className="container mx-auto px-6 flex items-center justify-between">
         <a href="#" className="font-display text-2xl font-bold gradient-text">
-          WG
+          wyattsweb
         </a>
 
         {/* Desktop Navigation */}

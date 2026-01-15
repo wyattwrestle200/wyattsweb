@@ -6,9 +6,7 @@ const Footer = () => {
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-2">
-            <span className="font-display text-2xl font-bold gradient-text">WG</span>
-            <span className="text-muted-foreground">|</span>
-            <span className="text-muted-foreground">Wyatt Gierer</span>
+            <span className="font-display text-2xl font-bold gradient-text">wyattsweb</span>
           </div>
           
           <div className="flex items-center gap-8">
@@ -24,7 +22,7 @@ const Footer = () => {
           </div>
 
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} Wyatt Gierer. All rights reserved.
+            © {new Date().getFullYear()} wyattsweb. All rights reserved.
           </p>
         </div>
       </div>
