@@ -1,8 +1,13 @@
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
+import AnimatedButton from "./AnimatedButton";
 
 const HeroSection = () => {
+  const scrollToContact = () => {
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Effects */}
@@ -65,13 +70,15 @@ const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <Button variant="hero" size="xl">
+            <AnimatedButton variant="hero" size="xl" onClick={scrollToContact}>
               Start Your Project
               <ArrowRight className="w-5 h-5" />
-            </Button>
-            <Button variant="heroOutline" size="xl">
-              View My Work
-            </Button>
+            </AnimatedButton>
+            <Link to="/portfolio">
+              <AnimatedButton variant="heroOutline" size="xl">
+                View My Work
+              </AnimatedButton>
+            </Link>
           </motion.div>
 
           {/* Stats */}
@@ -86,14 +93,19 @@ const HeroSection = () => {
               { value: "2+", label: "Years Experience" },
               { value: "100%", label: "Client Satisfaction" },
             ].map((stat, index) => (
-              <div key={index} className="text-center">
+              <motion.div 
+                key={index} 
+                className="text-center"
+                whileHover={{ scale: 1.1, rotateY: 10 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
                 <div className="font-display text-3xl md:text-4xl font-bold gradient-text">
                   {stat.value}
                 </div>
                 <div className="text-sm text-muted-foreground mt-1">
                   {stat.label}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </motion.div>
         </div>

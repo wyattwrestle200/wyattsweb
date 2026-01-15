@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import AnimatedButton from "./AnimatedButton";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,9 +21,32 @@ const Navigation = () => {
   const navLinks = [
     { name: "Services", href: "#services" },
     { name: "About", href: "#about" },
-    { name: "Work", href: "#work" },
+    { name: "Work", href: "/portfolio" },
     { name: "Contact", href: "#contact" },
   ];
+
+  const handleNavClick = (href: string) => {
+    setIsMobileMenuOpen(false);
+    
+    if (href.startsWith("/")) {
+      navigate(href);
+    } else if (href.startsWith("#")) {
+      if (location.pathname !== "/") {
+        navigate("/" + href);
+      } else {
+        const element = document.querySelector(href);
+        element?.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
+
+  const handleGetStarted = () => {
+    if (location.pathname !== "/") {
+      navigate("/#contact");
+    } else {
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   return (
     <motion.header
@@ -32,24 +58,34 @@ const Navigation = () => {
       }`}
     >
       <nav className="container mx-auto px-6 flex items-center justify-between">
-        <a href="#" className="font-display text-2xl font-bold gradient-text">
+        <Link to="/" className="font-display text-2xl font-bold gradient-text">
           wyattsweb
-        </a>
+        </Link>
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-muted-foreground hover:text-foreground transition-colors duration-300 font-medium"
-            >
-              {link.name}
-            </a>
+            link.href.startsWith("/") ? (
+              <Link
+                key={link.name}
+                to={link.href}
+                className="text-muted-foreground hover:text-foreground transition-colors duration-300 font-medium"
+              >
+                {link.name}
+              </Link>
+            ) : (
+              <button
+                key={link.name}
+                onClick={() => handleNavClick(link.href)}
+                className="text-muted-foreground hover:text-foreground transition-colors duration-300 font-medium"
+              >
+                {link.name}
+              </button>
+            )
           ))}
-          <Button variant="hero" size="lg">
+          <AnimatedButton variant="hero" size="lg" onClick={handleGetStarted}>
             Get Started
-          </Button>
+          </AnimatedButton>
         </div>
 
         {/* Mobile Menu Button */}
@@ -70,18 +106,28 @@ const Navigation = () => {
         >
           <div className="flex flex-col gap-4">
             {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-muted-foreground hover:text-foreground transition-colors py-2"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {link.name}
-              </a>
+              link.href.startsWith("/") ? (
+                <Link
+                  key={link.name}
+                  to={link.href}
+                  className="text-muted-foreground hover:text-foreground transition-colors py-2"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  {link.name}
+                </Link>
+              ) : (
+                <button
+                  key={link.name}
+                  onClick={() => handleNavClick(link.href)}
+                  className="text-muted-foreground hover:text-foreground transition-colors py-2 text-left"
+                >
+                  {link.name}
+                </button>
+              )
             ))}
-            <Button variant="hero" size="lg" className="mt-2">
+            <AnimatedButton variant="hero" size="lg" className="mt-2" onClick={handleGetStarted}>
               Get Started
-            </Button>
+            </AnimatedButton>
           </div>
         </motion.div>
       )}
