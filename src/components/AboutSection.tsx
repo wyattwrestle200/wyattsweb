@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Award, Users, Target } from "lucide-react";
+import wyattPhoto from "@/assets/wyatt-photo.jpeg";
 
 const AboutSection = () => {
   return (
@@ -14,42 +15,51 @@ const AboutSection = () => {
             transition={{ duration: 0.7 }}
             className="relative"
           >
-            <div className="relative aspect-square max-w-md mx-auto">
+            <div className="relative max-w-md mx-auto">
               {/* Background glow */}
               <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent rounded-3xl blur-3xl" />
               
-              {/* Main card */}
-              <div className="relative glass-card rounded-3xl p-8 h-full flex flex-col justify-center">
-                <div className="space-y-8">
-                  {/* Stats */}
-                  <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50">
-                    <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center">
-                      <Users className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                      <div className="font-display text-2xl font-bold">19,000+</div>
-                      <div className="text-sm text-muted-foreground">Social Media Followers</div>
-                    </div>
+              {/* Photo */}
+              <div className="relative mb-8">
+                <div className="relative overflow-hidden rounded-2xl">
+                  <img 
+                    src={wyattPhoto} 
+                    alt="Wyatt Gierer" 
+                    className="w-full h-auto object-cover rounded-2xl"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+                </div>
+              </div>
+
+              {/* Stats cards */}
+              <div className="relative glass-card rounded-3xl p-6 space-y-4">
+                <div className="flex items-center gap-4 p-3 rounded-xl bg-secondary/50">
+                  <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
+                    <Users className="w-5 h-5 text-primary" />
                   </div>
-                  
-                  <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50">
-                    <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center">
-                      <Award className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                      <div className="font-display text-2xl font-bold">Started at 13</div>
-                      <div className="text-sm text-muted-foreground">Years of Dedication</div>
-                    </div>
+                  <div>
+                    <div className="font-display text-xl font-bold">19,000+</div>
+                    <div className="text-xs text-muted-foreground">Social Media Followers</div>
                   </div>
-                  
-                  <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50">
-                    <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center">
-                      <Target className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                      <div className="font-display text-2xl font-bold">Driven</div>
-                      <div className="text-sm text-muted-foreground">Detail-Oriented & Hardworking</div>
-                    </div>
+                </div>
+                
+                <div className="flex items-center gap-4 p-3 rounded-xl bg-secondary/50">
+                  <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
+                    <Award className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <div className="font-display text-xl font-bold">Started at 13</div>
+                    <div className="text-xs text-muted-foreground">Years of Dedication</div>
+                  </div>
+                </div>
+                
+                <div className="flex items-center gap-4 p-3 rounded-xl bg-secondary/50">
+                  <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
+                    <Target className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <div className="font-display text-xl font-bold">Driven</div>
+                    <div className="text-xs text-muted-foreground">Detail-Oriented & Hardworking</div>
                   </div>
                 </div>
               </div>
