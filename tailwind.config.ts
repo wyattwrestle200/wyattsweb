@@ -70,6 +70,7 @@ export default {
       fontFamily: {
         sans: ['DM Sans', 'sans-serif'],
         display: ['Playfair Display', 'serif'],
+        logo: ['Bodoni Moda', 'serif'],
       },
       keyframes: {
         "accordion-down": {
