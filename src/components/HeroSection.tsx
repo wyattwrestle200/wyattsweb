@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Calendar } from "lucide-react";
 import { Link } from "react-router-dom";
 import AnimatedButton from "./AnimatedButton";
+import TrustStrip from "./TrustStrip";
 
 const HeroSection = () => {
   const scrollToContact = () => {
@@ -9,124 +10,90 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0 hero-glow" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-primary/5 blur-3xl" />
-      
-      {/* Grid Pattern */}
-      <div 
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `linear-gradient(hsl(var(--foreground)) 1px, transparent 1px),
-                           linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px'
-        }}
-      />
+    <>
+      <section className="relative min-h-[90vh] md:min-h-screen flex items-center justify-center overflow-hidden">
+        {/* Subtle Background Pattern - 10% opacity with blur */}
+        <div 
+          className="absolute inset-0 opacity-[0.08]"
+          style={{
+            backgroundImage: `linear-gradient(hsl(var(--primary) / 0.3) 1px, transparent 1px),
+                             linear-gradient(90deg, hsl(var(--primary) / 0.3) 1px, transparent 1px)`,
+            backgroundSize: '80px 80px',
+            filter: 'blur(0.5px)'
+          }}
+        />
+        
+        {/* Warm gradient glow */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] hero-glow" />
 
-      <div className="container mx-auto px-6 pt-32 pb-20 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-8"
-          >
-            <Sparkles className="w-4 h-4 text-primary" />
-            <span className="text-sm text-muted-foreground">
-              Transforming ideas into digital experiences
-            </span>
-          </motion.div>
+        <div className="container mx-auto px-6 pt-28 md:pt-32 pb-16 md:pb-20 relative z-10">
+          <div className="max-w-3xl mx-auto text-center">
+            {/* Main Heading - Outcome focused, max 2 lines on mobile */}
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-6 text-primary"
+            >
+              Websites that convert{" "}
+              <span className="gradient-text-accent">visitors into customers</span>
+            </motion.h1>
 
-          {/* Main Heading */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6"
-          >
-            Websites that{" "}
-            <span className="gradient-text">convert</span>
-            <br />
-            customers
-          </motion.h1>
+            {/* Supporting line - benefit-focused for local businesses */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto mb-10 leading-relaxed"
+            >
+              Strategic, conversion-focused web design that helps local businesses 
+              get more calls, bookings, and customers.
+            </motion.p>
 
-          {/* Subheading */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
-          >
-            Clean, modern, and strategic web design built to elevate your online 
-            presence and turn visitors into loyal customers.
-          </motion.p>
-
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <AnimatedButton variant="hero" size="xl" onClick={scrollToContact}>
-              Start Your Project
-              <ArrowRight className="w-5 h-5" />
-            </AnimatedButton>
-            <Link to="/portfolio">
-              <AnimatedButton variant="heroOutline" size="xl">
-                View My Work
+            {/* CTA Buttons - Primary + Secondary */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-4"
+            >
+              {/* Primary CTA - Low friction offer */}
+              <AnimatedButton variant="hero" size="xl" onClick={scrollToContact}>
+                <Calendar className="w-5 h-5" />
+                Get a Free 15-min Website Audit
               </AnimatedButton>
-            </Link>
-          </motion.div>
-
-          {/* Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-20 grid grid-cols-3 gap-8 max-w-lg mx-auto"
-          >
-            {[
-              { value: "19K+", label: "Social Followers" },
-              { value: "2+", label: "Years Experience" },
-              { value: "100%", label: "Client Satisfaction" },
-            ].map((stat, index) => (
-              <motion.div 
-                key={index} 
-                className="text-center"
-                whileHover={{ scale: 1.1, rotateY: 10 }}
-                transition={{ type: "spring", stiffness: 300 }}
-              >
-                <div className="font-display text-3xl md:text-4xl font-bold gradient-text">
-                  {stat.value}
-                </div>
-                <div className="text-sm text-muted-foreground mt-1">
-                  {stat.label}
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+              
+              {/* Secondary CTA - Lower visual weight */}
+              <Link to="/portfolio">
+                <AnimatedButton variant="heroOutline" size="xl">
+                  See My Work
+                  <ArrowRight className="w-5 h-5" />
+                </AnimatedButton>
+              </Link>
+            </motion.div>
+          </div>
         </div>
-      </div>
 
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-      >
-        <div className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 flex items-start justify-center p-1">
-          <motion.div
-            animate={{ y: [0, 12, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-1.5 h-1.5 rounded-full bg-primary"
-          />
-        </div>
-      </motion.div>
-    </section>
+        {/* Scroll Indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:block"
+        >
+          <div className="w-6 h-10 rounded-full border-2 border-primary/20 flex items-start justify-center p-1">
+            <motion.div
+              animate={{ y: [0, 12, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+              className="w-1.5 h-1.5 rounded-full bg-accent"
+            />
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Trust Strip - Immediately below hero */}
+      <TrustStrip />
+    </>
   );
 };
 

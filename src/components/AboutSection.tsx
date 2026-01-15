@@ -3,52 +3,49 @@ import { ArrowUpRight, Award, Users, Target } from "lucide-react";
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-32 relative">
+    <section id="about" className="py-20 md:py-28 relative bg-secondary/30">
       <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left Column - Image/Visual */}
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Left Column - Visual */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="relative"
+            className="relative order-2 lg:order-1"
           >
-            <div className="relative aspect-square max-w-md mx-auto">
-              {/* Background glow */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent rounded-3xl blur-3xl" />
-              
+            <div className="relative max-w-md mx-auto lg:mx-0">
               {/* Main card */}
-              <div className="relative glass-card rounded-3xl p-8 h-full flex flex-col justify-center">
-                <div className="space-y-8">
+              <div className="warm-card p-6 md:p-8">
+                <div className="space-y-5">
                   {/* Stats */}
-                  <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50">
-                    <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center">
-                      <Users className="w-6 h-6 text-primary" />
+                  <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary">
+                    <div className="w-11 h-11 rounded-lg bg-accent/10 flex items-center justify-center">
+                      <Users className="w-5 h-5 text-accent" />
                     </div>
                     <div>
-                      <div className="font-display text-2xl font-bold">19,000+</div>
+                      <div className="font-display text-xl font-bold text-primary">19,000+</div>
                       <div className="text-sm text-muted-foreground">Social Media Followers</div>
                     </div>
                   </div>
                   
-                  <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50">
-                    <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center">
-                      <Award className="w-6 h-6 text-primary" />
+                  <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary">
+                    <div className="w-11 h-11 rounded-lg bg-teal/10 flex items-center justify-center">
+                      <Award className="w-5 h-5 text-teal" />
                     </div>
                     <div>
-                      <div className="font-display text-2xl font-bold">Started at 13</div>
+                      <div className="font-display text-xl font-bold text-primary">Started at 13</div>
                       <div className="text-sm text-muted-foreground">Years of Dedication</div>
                     </div>
                   </div>
                   
-                  <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50">
-                    <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center">
-                      <Target className="w-6 h-6 text-primary" />
+                  <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary">
+                    <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center">
+                      <Target className="w-5 h-5 text-primary" />
                     </div>
                     <div>
-                      <div className="font-display text-2xl font-bold">Driven</div>
-                      <div className="text-sm text-muted-foreground">Detail-Oriented & Hardworking</div>
+                      <div className="font-display text-xl font-bold text-primary">Westchester, NY</div>
+                      <div className="text-sm text-muted-foreground">Local Business Specialist</div>
                     </div>
                   </div>
                 </div>
@@ -58,32 +55,34 @@ const AboutSection = () => {
 
           {/* Right Column - Content */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
+            className="order-1 lg:order-2"
           >
-            <span className="text-primary font-medium mb-4 block">ABOUT ME</span>
-            <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">
-              Hey, I'm <span className="gradient-text">Wyatt Gierer</span>
+            <span className="text-accent font-semibold text-sm uppercase tracking-wider mb-3 block">
+              About Me
+            </span>
+            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-6">
+              Hey, I'm Wyatt Gierer
             </h2>
             
-            <div className="space-y-6 text-muted-foreground text-lg leading-relaxed">
+            <div className="space-y-5 text-muted-foreground text-base md:text-lg leading-relaxed">
               <p>
-                I'm a detail-oriented, driven, and hardworking senior at John Jay Cross River 
-                High School. My goal is to help businesses of any size elevate their online 
-                presence and exceed expectations.
+                I'm a detail-oriented, results-driven web designer specializing in 
+                helping local businesses establish a powerful online presence.
               </p>
               
               <p>
-                I design clean, consistent, and modern websites built to attract and convert 
-                customers using strategic design and proven psychological principles.
+                I design clean, modern websites built to <span className="text-foreground font-medium">attract 
+                and convert customers</span> using strategic design and proven psychological principles.
               </p>
               
               <p>
                 Beyond web design, I've grown a social media account from{" "}
-                <span className="text-foreground font-semibold">0 to 19,000 followers</span> in 
-                under two years, starting at age 13—demonstrating my understanding of branding, 
+                <span className="text-accent font-semibold">0 to 19,000 followers</span> in 
+                under two years—demonstrating my understanding of branding, 
                 audience growth, and digital engagement.
               </p>
             </div>
@@ -92,7 +91,7 @@ const AboutSection = () => {
               href="#contact"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-2 mt-8 text-primary font-semibold hover:gap-3 transition-all"
+              className="inline-flex items-center gap-2 mt-8 text-accent font-semibold hover:gap-3 transition-all"
             >
               Let's work together
               <ArrowUpRight className="w-5 h-5" />
