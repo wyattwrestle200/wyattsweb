@@ -61,8 +61,8 @@ const Navigation = () => {
       }`}
     >
       <nav className="container mx-auto px-6 flex items-center justify-between">
-        <Link to="/" className="font-display text-xl md:text-2xl font-bold text-primary">
-          wyattsweb
+        <Link to="/" className="font-logo text-2xl md:text-3xl font-bold text-primary tracking-wide">
+          Wyatt's Web
         </Link>
 
         {/* Desktop Navigation */}

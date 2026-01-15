@@ -16,7 +16,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-3 gap-10 md:gap-8 mb-10">
           {/* Brand */}
           <div>
-            <span className="font-display text-2xl font-bold mb-4 block">wyattsweb</span>
+            <span className="font-logo text-2xl md:text-3xl font-bold mb-4 block tracking-wide">Wyatt's Web</span>
             <p className="text-primary-foreground/70 text-sm leading-relaxed max-w-xs">
               Strategic web design that helps local businesses get more customers.
             </p>

@@ -1,12 +1,13 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Award, Users, Target } from "lucide-react";
+import wyattPhoto from "@/assets/wyatt-photo.jpeg";
 
 const AboutSection = () => {
   return (
     <section id="about" className="py-20 md:py-28 relative bg-secondary/30">
       <div className="container mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left Column - Visual */}
+          {/* Left Column - Photo and Stats */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -15,39 +16,34 @@ const AboutSection = () => {
             className="relative order-2 lg:order-1"
           >
             <div className="relative max-w-md mx-auto lg:mx-0">
-              {/* Main card */}
-              <div className="warm-card p-6 md:p-8">
-                <div className="space-y-5">
-                  {/* Stats */}
-                  <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary">
-                    <div className="w-11 h-11 rounded-lg bg-accent/10 flex items-center justify-center">
-                      <Users className="w-5 h-5 text-accent" />
-                    </div>
-                    <div>
-                      <div className="font-display text-xl font-bold text-primary">19,000+</div>
-                      <div className="text-sm text-muted-foreground">Social Media Followers</div>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary">
-                    <div className="w-11 h-11 rounded-lg bg-teal/10 flex items-center justify-center">
-                      <Award className="w-5 h-5 text-teal" />
-                    </div>
-                    <div>
-                      <div className="font-display text-xl font-bold text-primary">Started at 13</div>
-                      <div className="text-sm text-muted-foreground">Years of Dedication</div>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary">
-                    <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <Target className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <div className="font-display text-xl font-bold text-primary">Westchester, NY</div>
-                      <div className="text-sm text-muted-foreground">Local Business Specialist</div>
-                    </div>
-                  </div>
+              {/* Photo */}
+              <div className="mb-6">
+                <div className="relative rounded-2xl overflow-hidden shadow-xl">
+                  <img 
+                    src={wyattPhoto} 
+                    alt="Wyatt Gierer" 
+                    className="w-full h-auto object-cover aspect-[4/5]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
+                </div>
+              </div>
+
+              {/* Stats row */}
+              <div className="grid grid-cols-3 gap-3">
+                <div className="warm-card p-4 text-center">
+                  <Users className="w-5 h-5 text-accent mx-auto mb-2" />
+                  <div className="font-display text-lg font-bold text-primary">19k+</div>
+                  <div className="text-xs text-muted-foreground">Followers</div>
+                </div>
+                <div className="warm-card p-4 text-center">
+                  <Award className="w-5 h-5 text-teal mx-auto mb-2" />
+                  <div className="font-display text-lg font-bold text-primary">2+ yrs</div>
+                  <div className="text-xs text-muted-foreground">Experience</div>
+                </div>
+                <div className="warm-card p-4 text-center">
+                  <Target className="w-5 h-5 text-primary mx-auto mb-2" />
+                  <div className="font-display text-lg font-bold text-primary">100%</div>
+                  <div className="text-xs text-muted-foreground">Dedicated</div>
                 </div>
               </div>
             </div>
@@ -84,6 +80,11 @@ const AboutSection = () => {
                 <span className="text-accent font-semibold">0 to 19,000 followers</span> in 
                 under two years—demonstrating my understanding of branding, 
                 audience growth, and digital engagement.
+              </p>
+
+              <p>
+                As a senior at John Jay Cross River High School in Westchester County, NY, 
+                I bring fresh perspective and modern design sensibilities to every project.
               </p>
             </div>
 
