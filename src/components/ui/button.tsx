@@ -11,12 +11,14 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border border-border bg-transparent text-foreground hover:bg-secondary hover:border-primary/50",
+        outline: "border-2 border-primary/30 bg-transparent text-primary hover:bg-primary/5 hover:border-primary/60",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-secondary hover:text-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
-        hero: "bg-gradient-to-r from-primary to-[hsl(172_66%_50%)] text-primary-foreground hover:opacity-90 shadow-lg hover:shadow-[0_0_30px_hsl(199_89%_48%/0.4)] transform hover:scale-[1.02]",
-        heroOutline: "border-2 border-primary/50 bg-transparent text-foreground hover:bg-primary/10 hover:border-primary",
+        link: "text-teal underline-offset-4 hover:underline",
+        // Primary CTA - Warm amber with depth
+        hero: "bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg hover:shadow-xl transform hover:scale-[1.02] min-h-[44px]",
+        // Secondary CTA - Outline with lower visual weight
+        heroOutline: "border-2 border-primary/30 bg-transparent text-primary hover:bg-primary/5 hover:border-primary min-h-[44px]",
       },
       size: {
         default: "h-10 px-4 py-2",
