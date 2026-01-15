@@ -6,58 +6,60 @@
 
 @layer base {
   :root {
-    --background: 220 20% 4%;
-    --foreground: 210 40% 98%;
+    --background: 20 14% 4%;
+    --foreground: 60 9% 98%;
 
-    --card: 220 20% 7%;
-    --card-foreground: 210 40% 98%;
+    --card: 20 14% 7%;
+    --card-foreground: 60 9% 98%;
 
-    --popover: 220 20% 7%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 20 14% 7%;
+    --popover-foreground: 60 9% 98%;
 
-    --primary: 199 89% 48%;
-    --primary-foreground: 220 20% 4%;
+    --primary: 24 95% 53%;
+    --primary-foreground: 20 14% 4%;
 
-    --secondary: 220 20% 12%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 20 14% 12%;
+    --secondary-foreground: 60 9% 98%;
 
-    --muted: 220 15% 15%;
-    --muted-foreground: 215 20% 55%;
+    --muted: 20 10% 15%;
+    --muted-foreground: 24 10% 55%;
 
-    --accent: 199 89% 48%;
-    --accent-foreground: 220 20% 4%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 20 14% 4%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 60 9% 98%;
 
-    --border: 220 15% 18%;
-    --input: 220 15% 18%;
-    --ring: 199 89% 48%;
+    --border: 20 10% 18%;
+    --input: 20 10% 18%;
+    --ring: 24 95% 53%;
 
     --radius: 0.75rem;
 
-    /* Custom gradient tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(199 89% 48%) 0%, hsl(172 66% 50%) 100%);
-    --gradient-glow: radial-gradient(ellipse at center, hsl(199 89% 48% / 0.15) 0%, transparent 70%);
-    --gradient-hero: radial-gradient(ellipse 80% 50% at 50% -20%, hsl(199 89% 48% / 0.3) 0%, transparent 50%);
-    --gradient-card: linear-gradient(180deg, hsl(220 20% 10%) 0%, hsl(220 20% 7%) 100%);
+    /* Warm gradient tokens - coral to gold */
+    --gradient-primary: linear-gradient(135deg, hsl(24 95% 53%) 0%, hsl(38 92% 50%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(350 80% 55%) 0%, hsl(24 95% 53%) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, hsl(24 95% 53% / 0.2) 0%, transparent 70%);
+    --gradient-hero: radial-gradient(ellipse 80% 50% at 50% -20%, hsl(24 95% 53% / 0.35) 0%, transparent 50%);
+    --gradient-card: linear-gradient(180deg, hsl(20 14% 10%) 0%, hsl(20 14% 7%) 100%);
     
     /* Glass effect */
-    --glass-bg: hsl(220 20% 10% / 0.6);
-    --glass-border: hsl(220 15% 25% / 0.5);
+    --glass-bg: hsl(20 14% 10% / 0.7);
+    --glass-border: hsl(24 20% 25% / 0.5);
 
     /* Shadows */
-    --shadow-glow: 0 0 60px hsl(199 89% 48% / 0.3);
-    --shadow-card: 0 4px 24px hsl(0 0% 0% / 0.4);
+    --shadow-glow: 0 0 80px hsl(24 95% 53% / 0.35);
+    --shadow-card: 0 4px 24px hsl(0 0% 0% / 0.5);
+    --shadow-warm: 0 20px 60px hsl(24 95% 53% / 0.2);
 
-    --sidebar-background: 220 20% 7%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 199 89% 48%;
-    --sidebar-primary-foreground: 220 20% 4%;
-    --sidebar-accent: 220 20% 12%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 220 15% 18%;
-    --sidebar-ring: 199 89% 48%;
+    --sidebar-background: 20 14% 7%;
+    --sidebar-foreground: 60 9% 98%;
+    --sidebar-primary: 24 95% 53%;
+    --sidebar-primary-foreground: 20 14% 4%;
+    --sidebar-accent: 20 14% 12%;
+    --sidebar-accent-foreground: 60 9% 98%;
+    --sidebar-border: 20 10% 18%;
+    --sidebar-ring: 24 95% 53%;
   }
 }
 
@@ -82,6 +84,11 @@
     background-image: var(--gradient-primary);
   }
 
+  .gradient-text-secondary {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-secondary);
+  }
+
   .glass-card {
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
@@ -92,12 +99,42 @@
     box-shadow: var(--shadow-glow);
   }
 
+  .warm-glow {
+    box-shadow: var(--shadow-warm);
+  }
+
   .hero-glow {
     background: var(--gradient-hero);
   }
 
   .card-gradient {
     background: var(--gradient-card);
+  }
+
+  /* F-Pattern emphasis - left-aligned important content */
+  .f-pattern-focus {
+    @apply text-left;
+  }
+
+  /* Hot spot highlighting for CTAs */
+  .cta-hotspot {
+    position: relative;
+  }
+
+  .cta-hotspot::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    background: var(--gradient-primary);
+    border-radius: inherit;
+    opacity: 0;
+    filter: blur(12px);
+    transition: opacity 0.3s ease;
+    z-index: -1;
+  }
+
+  .cta-hotspot:hover::before {
+    opacity: 0.5;
   }
 }
 
