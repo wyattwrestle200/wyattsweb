@@ -40,20 +40,36 @@ const services = [
   },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08, delayChildren: 0.2 },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 40, scale: 0.95 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.6, ease: "easeOut" as const },
+  },
+};
+
 const ServicesSection = () => {
   return (
     <section id="services" className="py-32 relative overflow-hidden">
-      {/* Warm gradient background */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent" />
       <div className="absolute top-0 left-1/4 w-[400px] h-[400px] rounded-full bg-accent/5 blur-3xl" />
       
       <div className="container mx-auto px-6 relative z-10">
-        {/* F-Pattern: Left-aligned header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.7 }}
           className="max-w-2xl mb-16"
         >
           <span className="inline-flex items-center gap-2 text-primary font-medium mb-4">
@@ -68,21 +84,23 @@ const ServicesSection = () => {
           </p>
         </motion.div>
 
-        {/* Services Grid - Asymmetric for visual interest */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, index) => (
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {services.map((service) => (
             <motion.div
               key={service.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              variants={cardVariants}
               className="group"
             >
               <motion.div 
                 className={`h-full p-8 rounded-2xl card-gradient border transition-all duration-300 ${
                   service.highlight 
-                    ? 'border-primary/30 hover:border-primary/50 hover:shadow-[0_0_50px_hsl(24_95%_53%/0.15)]' 
+                    ? 'border-primary/30 hover:border-primary/50 hover:shadow-[0_0_50px_hsl(199_89%_48%/0.1)]' 
                     : 'border-border hover:border-primary/20'
                 }`}
                 whileHover={{ y: -5, scale: 1.02 }}
@@ -93,7 +111,7 @@ const ServicesSection = () => {
                     ? 'bg-gradient-to-br from-primary/20 to-accent/20' 
                     : 'bg-primary/10 group-hover:bg-primary/20'
                 }`}>
-                  <service.icon className={`w-7 h-7 ${service.highlight ? 'text-primary' : 'text-primary'}`} />
+                  <service.icon className="w-7 h-7 text-primary" />
                 </div>
                 <h3 className="font-display text-xl font-semibold mb-3">
                   {service.title}
@@ -104,9 +122,8 @@ const ServicesSection = () => {
               </motion.div>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
 
-        {/* Bottom CTA - F-pattern terminal point */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -1,62 +1,78 @@
 import { motion } from "framer-motion";
-import { ExternalLink, ArrowLeft } from "lucide-react";
+import { ArrowLeft, ExternalLink, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import ExampleWebsitePreview from "@/components/ExampleWebsitePreview";
+import { useState } from "react";
 
 const portfolioItems = [
   {
     title: "Summit Roofing Co.",
     category: "Contractor",
     description: "A modern, trustworthy website for a local roofing contractor featuring service areas, project gallery, and lead capture.",
-    gradient: "from-amber-500/20 to-orange-600/20",
-    accentColor: "text-amber-400",
+    accentHue: 30,
     features: ["Lead Generation Forms", "Project Gallery", "Service Area Maps", "Customer Reviews"],
   },
   {
     title: "Bella's Italian Kitchen",
     category: "Restaurant",
     description: "Warm and inviting restaurant website with online menu, reservations system, and stunning food photography integration.",
-    gradient: "from-red-500/20 to-rose-600/20",
-    accentColor: "text-red-400",
+    accentHue: 0,
     features: ["Online Reservations", "Digital Menu", "Photo Gallery", "Contact Integration"],
   },
   {
     title: "CrossFit Hudson Valley",
     category: "Fitness",
     description: "High-energy fitness studio website with class schedules, membership sign-ups, and trainer profiles.",
-    gradient: "from-green-500/20 to-emerald-600/20",
-    accentColor: "text-green-400",
+    accentHue: 150,
     features: ["Class Scheduling", "Membership Portal", "Trainer Bios", "Progress Tracking"],
   },
   {
     title: "Serenity Spa & Wellness",
     category: "Health & Beauty",
     description: "Elegant spa website featuring online booking, service menu, and gift card purchases with a calming aesthetic.",
-    gradient: "from-purple-500/20 to-violet-600/20",
-    accentColor: "text-purple-400",
+    accentHue: 270,
     features: ["Online Booking", "Service Catalog", "Gift Cards", "Virtual Tours"],
   },
   {
     title: "Hudson Auto Repair",
     category: "Automotive",
     description: "Professional auto shop website with service scheduling, pricing transparency, and customer reviews integration.",
-    gradient: "from-blue-500/20 to-cyan-600/20",
-    accentColor: "text-blue-400",
+    accentHue: 199,
     features: ["Service Scheduling", "Price Estimates", "Customer Portal", "Review Integration"],
   },
   {
     title: "The Corner Bakery",
     category: "Food & Beverage",
     description: "Charming bakery website showcasing daily specials, custom order forms, and a gallery of delicious creations.",
-    gradient: "from-pink-500/20 to-fuchsia-600/20",
-    accentColor: "text-pink-400",
+    accentHue: 330,
     features: ["Custom Orders", "Daily Specials", "Photo Gallery", "Catering Menu"],
   },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1, delayChildren: 0.3 },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 40, scale: 0.96 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.6, ease: "easeOut" as const },
+  },
+};
+
 const Portfolio = () => {
+  const [activeCard, setActiveCard] = useState<number | null>(null);
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -72,10 +88,7 @@ const Portfolio = () => {
           >
             <Link to="/">
               <Button variant="ghost" className="mb-8 group">
-                <motion.div
-                  whileHover={{ x: -5 }}
-                  transition={{ type: "spring", stiffness: 400 }}
-                >
+                <motion.div whileHover={{ x: -5 }} transition={{ type: "spring", stiffness: 400 }}>
                   <ArrowLeft className="w-4 h-4" />
                 </motion.div>
                 Back to Home
@@ -87,64 +100,87 @@ const Portfolio = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-center mb-16"
+            className="text-center mb-8"
           >
             <span className="text-primary font-medium mb-4 block">MY WORK</span>
             <h1 className="font-display text-4xl md:text-6xl font-bold mb-6">
-              Local Business <span className="gradient-text">Designs</span>
+              Example Website <span className="gradient-text">Designs</span>
             </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Example website designs crafted for local businesses. Each design is tailored to 
-              attract customers and drive conversions.
+              Concept designs crafted for local businesses. Each design demonstrates how I approach 
+              building websites that attract customers and drive conversions.
             </p>
           </motion.div>
 
+          {/* Disclaimer */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.25 }}
+            className="flex items-center justify-center gap-2 mb-16 px-4 py-3 rounded-full bg-secondary/50 border border-border w-fit mx-auto"
+          >
+            <Info className="w-4 h-4 text-primary flex-shrink-0" />
+            <span className="text-sm text-muted-foreground">
+              These are concept designs for fictional businesses — not live client websites.
+            </span>
+          </motion.div>
+
           {/* Portfolio Grid */}
-          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto"
+          >
             {portfolioItems.map((item, index) => (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: 30, rotateX: -10 }}
-                animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                whileHover={{ 
-                  scale: 1.02,
-                  rotateY: 2,
-                  z: 50,
-                }}
-                className="group perspective-1000"
+                variants={cardVariants}
+                onHoverStart={() => setActiveCard(index)}
+                onHoverEnd={() => setActiveCard(null)}
+                className="group"
               >
-                <div className="relative overflow-hidden rounded-2xl border border-border/50 bg-card/30 backdrop-blur-sm hover:border-primary/50 transition-all duration-500 transform-gpu">
-                  {/* Preview Area */}
-                  <div className={`aspect-video bg-gradient-to-br ${item.gradient} relative overflow-hidden`}>
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="text-center p-6">
-                        <motion.div 
-                          className={`font-display text-4xl font-bold ${item.accentColor} mb-2`}
-                          whileHover={{ scale: 1.1 }}
-                          transition={{ type: "spring", stiffness: 300 }}
-                        >
-                          {item.title.split(" ")[0]}
-                        </motion.div>
-                        <div className="text-muted-foreground text-sm">
-                          {item.title.split(" ").slice(1).join(" ")}
-                        </div>
+                <div className="relative overflow-hidden rounded-2xl border border-border/50 bg-card/30 backdrop-blur-sm hover:border-primary/40 transition-all duration-500">
+                  {/* Interactive Website Preview */}
+                  <div className="aspect-[4/3] relative overflow-hidden border-b border-border/30">
+                    {/* Browser chrome */}
+                    <div className="absolute top-0 left-0 right-0 z-10 flex items-center gap-1.5 px-3 py-1.5 bg-card/90 border-b border-border/30">
+                      <div className="w-2 h-2 rounded-full bg-destructive/60" />
+                      <div className="w-2 h-2 rounded-full bg-accent/40" />
+                      <div className="w-2 h-2 rounded-full bg-primary/40" />
+                      <div className="flex-1 mx-2 h-4 rounded-sm bg-secondary/50 flex items-center px-2">
+                        <span className="text-[7px] text-muted-foreground truncate">
+                          www.{item.title.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 20)}.com
+                        </span>
                       </div>
                     </div>
-                    
-                    {/* Hover overlay */}
-                    <motion.div 
-                      className="absolute inset-0 bg-background/95 flex items-center justify-center"
+
+                    {/* Website content */}
+                    <div className="pt-7 h-full">
+                      <ExampleWebsitePreview
+                        title={item.title}
+                        category={item.category}
+                        accentHue={item.accentHue}
+                      />
+                    </div>
+
+                    {/* Hover: features overlay */}
+                    <motion.div
+                      className="absolute inset-0 bg-background/95 flex items-center justify-center z-20"
                       initial={{ opacity: 0 }}
-                      whileHover={{ opacity: 1 }}
-                      transition={{ duration: 0.3 }}
+                      animate={{ opacity: activeCard === index ? 1 : 0 }}
+                      transition={{ duration: 0.25 }}
+                      style={{ pointerEvents: activeCard === index ? "auto" : "none" }}
                     >
                       <div className="text-center p-6">
                         <h4 className="font-display font-semibold mb-4">Features Include:</h4>
                         <ul className="text-sm text-muted-foreground space-y-2">
                           {item.features.map((feature) => (
                             <li key={feature} className="flex items-center justify-center gap-2">
-                              <span className={`w-1.5 h-1.5 rounded-full ${item.accentColor.replace('text-', 'bg-')}`} />
+                              <span
+                                className="w-1.5 h-1.5 rounded-full"
+                                style={{ backgroundColor: `hsl(${item.accentHue}, 70%, 55%)` }}
+                              />
                               {feature}
                             </li>
                           ))}
@@ -157,18 +193,25 @@ const Portfolio = () => {
                   <div className="p-6">
                     <div className="flex items-center justify-between mb-3">
                       <h3 className="font-display text-xl font-semibold">{item.title}</h3>
-                      <span className={`text-xs font-medium px-3 py-1 rounded-full bg-primary/10 ${item.accentColor}`}>
+                      <span
+                        className="text-xs font-medium px-3 py-1 rounded-full"
+                        style={{
+                          backgroundColor: `hsl(${item.accentHue}, 70%, 55% / 0.1)`,
+                          color: `hsl(${item.accentHue}, 70%, 65%)`,
+                        }}
+                      >
                         {item.category}
                       </span>
                     </div>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
+                    <p className="text-muted-foreground text-sm leading-relaxed mb-1">
                       {item.description}
                     </p>
+                    <span className="text-xs text-muted-foreground/60 italic">Example design concept</span>
                   </div>
                 </div>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
 
           {/* CTA */}
           <motion.div

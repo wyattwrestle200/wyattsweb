@@ -3,6 +3,26 @@ import { ArrowRight, Sparkles, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import AnimatedButton from "./AnimatedButton";
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: "easeOut" as const },
+  },
+};
+
 const HeroSection = () => {
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
@@ -12,8 +32,18 @@ const HeroSection = () => {
     <section className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0 hero-glow" />
-      <div className="absolute top-1/3 left-1/4 w-[600px] h-[600px] rounded-full bg-primary/10 blur-3xl" />
-      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-accent/10 blur-3xl" />
+      <motion.div
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.5, ease: "easeOut" }}
+        className="absolute top-1/3 left-1/4 w-[600px] h-[600px] rounded-full bg-primary/8 blur-3xl"
+      />
+      <motion.div
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.5, delay: 0.3, ease: "easeOut" }}
+        className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-accent/8 blur-3xl"
+      />
       
       {/* Grid Pattern */}
       <div 
@@ -26,26 +56,23 @@ const HeroSection = () => {
       />
 
       <div className="container mx-auto px-6 pt-32 pb-20 relative z-10">
-        {/* F-Pattern Layout: Left-aligned for natural eye flow */}
-        <div className="max-w-5xl">
-          {/* Top-left: Badge (F-pattern first scan point) */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-8 border border-primary/20"
-          >
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="max-w-5xl"
+        >
+          {/* Badge */}
+          <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-8 border border-primary/20">
             <Zap className="w-4 h-4 text-primary" />
             <span className="text-sm font-medium text-foreground">
               Premium Web Design for Growing Businesses
             </span>
           </motion.div>
 
-          {/* Main Heading - Left aligned for F-pattern */}
+          {/* Main Heading */}
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            variants={itemVariants}
             className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.1] mb-8 text-left"
           >
             Websites that{" "}
@@ -56,22 +83,18 @@ const HeroSection = () => {
             <span className="gradient-text-secondary">customers</span>
           </motion.h1>
 
-          {/* Subheading - Positioned along F-pattern scan line */}
+          {/* Subheading */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            variants={itemVariants}
             className="text-lg md:text-xl text-muted-foreground max-w-xl mb-10 text-left"
           >
             Strategic design that captures attention in the first 3 seconds 
             and guides visitors toward action.
           </motion.p>
 
-          {/* CTA Buttons - F-pattern hotspot (top-left quadrant) */}
+          {/* CTA Buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            variants={itemVariants}
             className="flex flex-col sm:flex-row items-start gap-4 mb-16"
           >
             <AnimatedButton variant="hero" size="xl" onClick={scrollToContact} className="cta-hotspot">
@@ -85,11 +108,9 @@ const HeroSection = () => {
             </Link>
           </motion.div>
 
-          {/* Stats - Horizontal line following F-pattern bottom scan */}
+          {/* Stats */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            variants={itemVariants}
             className="flex flex-wrap gap-12 pt-8 border-t border-border/50"
           >
             {[
@@ -102,7 +123,7 @@ const HeroSection = () => {
                 className="flex items-center gap-3"
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
+                transition={{ duration: 0.5, delay: 0.9 + index * 0.15 }}
                 whileHover={{ scale: 1.05 }}
               >
                 <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
@@ -119,14 +140,14 @@ const HeroSection = () => {
               </motion.div>
             ))}
           </motion.div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Scroll Indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
+        transition={{ delay: 1.8, duration: 1 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2"
       >
         <motion.div
