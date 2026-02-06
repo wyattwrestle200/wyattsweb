@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, ExternalLink, Info } from "lucide-react";
+import { ArrowLeft, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
@@ -97,18 +97,20 @@ const Portfolio = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-center mb-8"
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="mb-8"
           >
-            <span className="text-primary font-medium mb-4 block">MY WORK</span>
-            <h1 className="font-display text-4xl md:text-6xl font-bold mb-6">
-              Example Website <span className="gradient-text">Designs</span>
+            <span className="text-primary text-sm font-medium uppercase tracking-[0.2em] mb-4 block">
+              Portfolio
+            </span>
+            <h1 className="font-display text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
+              Example <span className="gradient-text">Designs</span>
             </h1>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Concept designs crafted for local businesses. Each design demonstrates how I approach 
-              building websites that attract customers and drive conversions.
+            <p className="text-muted-foreground text-lg max-w-xl font-light">
+              Concept designs demonstrating how I approach building websites 
+              that attract customers and drive conversions.
             </p>
           </motion.div>
 
@@ -117,10 +119,10 @@ const Portfolio = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.25 }}
-            className="flex items-center justify-center gap-2 mb-16 px-4 py-3 rounded-full bg-secondary/50 border border-border w-fit mx-auto"
+            className="flex items-center gap-3 mb-16 px-5 py-3.5 rounded-xl bg-card/50 border border-border/50 w-fit"
           >
             <Info className="w-4 h-4 text-primary flex-shrink-0" />
-            <span className="text-sm text-muted-foreground">
+            <span className="text-sm text-muted-foreground font-light">
               These are concept designs for fictional businesses — not live client websites.
             </span>
           </motion.div>
@@ -130,7 +132,7 @@ const Portfolio = () => {
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto"
+            className="grid md:grid-cols-2 gap-8 max-w-5xl"
           >
             {portfolioItems.map((item, index) => (
               <motion.div
@@ -140,22 +142,25 @@ const Portfolio = () => {
                 onHoverEnd={() => setActiveCard(null)}
                 className="group"
               >
-                <div className="relative overflow-hidden rounded-2xl border border-border/50 bg-card/30 backdrop-blur-sm hover:border-primary/40 transition-all duration-500">
-                  {/* Interactive Website Preview */}
-                  <div className="aspect-[4/3] relative overflow-hidden border-b border-border/30">
+                <motion.div
+                  className="relative overflow-hidden rounded-2xl border border-border/30 bg-card/20 hover:border-primary/30 transition-all duration-500"
+                  whileHover={{ y: -5 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {/* Browser Preview */}
+                  <div className="aspect-[4/3] relative overflow-hidden border-b border-border/20">
                     {/* Browser chrome */}
-                    <div className="absolute top-0 left-0 right-0 z-10 flex items-center gap-1.5 px-3 py-1.5 bg-card/90 border-b border-border/30">
-                      <div className="w-2 h-2 rounded-full bg-destructive/60" />
-                      <div className="w-2 h-2 rounded-full bg-accent/40" />
-                      <div className="w-2 h-2 rounded-full bg-primary/40" />
-                      <div className="flex-1 mx-2 h-4 rounded-sm bg-secondary/50 flex items-center px-2">
-                        <span className="text-[7px] text-muted-foreground truncate">
-                          www.{item.title.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 20)}.com
+                    <div className="absolute top-0 left-0 right-0 z-10 flex items-center gap-1.5 px-3 py-1.5 bg-card/95 border-b border-border/20">
+                      <div className="w-2 h-2 rounded-full bg-destructive/50" />
+                      <div className="w-2 h-2 rounded-full bg-accent/30" />
+                      <div className="w-2 h-2 rounded-full bg-primary/30" />
+                      <div className="flex-1 mx-2 h-4 rounded bg-secondary/40 flex items-center px-2">
+                        <span className="text-[7px] text-muted-foreground truncate font-mono">
+                          {item.title.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 20)}.com
                         </span>
                       </div>
                     </div>
 
-                    {/* Website content */}
                     <div className="pt-7 h-full">
                       <ExampleWebsitePreview
                         title={item.title}
@@ -164,7 +169,7 @@ const Portfolio = () => {
                       />
                     </div>
 
-                    {/* Hover: features overlay */}
+                    {/* Hover overlay */}
                     <motion.div
                       className="absolute inset-0 bg-background/95 flex items-center justify-center z-20"
                       initial={{ opacity: 0 }}
@@ -173,8 +178,8 @@ const Portfolio = () => {
                       style={{ pointerEvents: activeCard === index ? "auto" : "none" }}
                     >
                       <div className="text-center p-6">
-                        <h4 className="font-display font-semibold mb-4">Features Include:</h4>
-                        <ul className="text-sm text-muted-foreground space-y-2">
+                        <h4 className="font-display font-bold mb-4 text-lg">Features</h4>
+                        <ul className="text-sm text-muted-foreground space-y-2.5">
                           {item.features.map((feature) => (
                             <li key={feature} className="flex items-center justify-center gap-2">
                               <span
@@ -192,7 +197,7 @@ const Portfolio = () => {
                   {/* Info */}
                   <div className="p-6">
                     <div className="flex items-center justify-between mb-3">
-                      <h3 className="font-display text-xl font-semibold">{item.title}</h3>
+                      <h3 className="font-display text-xl font-bold tracking-tight">{item.title}</h3>
                       <span
                         className="text-xs font-medium px-3 py-1 rounded-full"
                         style={{
@@ -203,12 +208,12 @@ const Portfolio = () => {
                         {item.category}
                       </span>
                     </div>
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-1">
+                    <p className="text-muted-foreground text-sm leading-relaxed font-light mb-1">
                       {item.description}
                     </p>
-                    <span className="text-xs text-muted-foreground/60 italic">Example design concept</span>
+                    <span className="text-xs text-muted-foreground/50 italic font-light">Concept design</span>
                   </div>
-                </div>
+                </motion.div>
               </motion.div>
             ))}
           </motion.div>
@@ -218,9 +223,9 @@ const Portfolio = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.8 }}
-            className="text-center mt-20"
+            className="mt-24"
           >
-            <p className="text-muted-foreground mb-6">
+            <p className="text-muted-foreground mb-6 font-light">
               Want a custom design for your business?
             </p>
             <Link to="/#contact">
