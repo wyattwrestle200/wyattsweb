@@ -6,11 +6,11 @@ const Footer = () => {
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex items-center gap-2">
-            <span className="font-display text-2xl font-extrabold gradient-text tracking-tight">W.</span>
+            <span className="font-display text-2xl font-extrabold gradient-text tracking-tight">wyattsweb</span>
           </div>
           
           <div className="flex items-center gap-8">
-            {["Services", "About", "Contact"].map((item) => (
+            {["Services", "Pricing", "About", "Contact"].map((item) => (
               <a 
                 key={item}
                 href={`#${item.toLowerCase()}`} 

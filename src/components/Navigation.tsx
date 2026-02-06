@@ -20,6 +20,7 @@ const Navigation = () => {
 
   const navLinks = [
     { name: "Services", href: "#services" },
+    { name: "Pricing", href: "#pricing" },
     { name: "About", href: "#about" },
     { name: "Work", href: "/portfolio" },
     { name: "Contact", href: "#contact" },
@@ -58,7 +59,7 @@ const Navigation = () => {
     >
       <nav className="container mx-auto px-6 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 font-display text-2xl font-extrabold tracking-tight">
-          <span className="gradient-text">W.</span>
+          <span className="gradient-text">wyattsweb</span>
         </Link>
 
         {/* Desktop Navigation */}
