@@ -297,7 +297,7 @@ const PricingSection = () => {
             </div>
 
             <AnimatedButton variant="hero" size="xl" onClick={scrollToContact}>
-              Claim This Deal <ArrowRight className="w-5 h-5" />
+              Get Started <ArrowRight className="w-5 h-5" />
             </AnimatedButton>
           </div>
         </motion.div>
