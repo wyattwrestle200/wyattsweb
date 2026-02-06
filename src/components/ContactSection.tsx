@@ -2,20 +2,35 @@ import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Zap, ArrowRight } from "lucide-react";
 import ContactForm from "./ContactForm";
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1, delayChildren: 0.2 },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 25 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: "easeOut" as const },
+  },
+};
+
 const ContactSection = () => {
   return (
     <section id="contact" className="py-32 relative overflow-hidden">
-      {/* Warm background glow */}
       <div className="absolute inset-0 hero-glow opacity-60" />
-      <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] rounded-full bg-primary/10 blur-3xl" />
+      <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] rounded-full bg-primary/8 blur-3xl" />
       
       <div className="container mx-auto px-6 relative z-10">
-        {/* F-Pattern: Left-aligned header with emotional trigger */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.7 }}
           className="max-w-2xl mb-16"
         >
           <span className="inline-flex items-center gap-2 text-primary font-medium mb-4">
@@ -32,15 +47,14 @@ const ContactSection = () => {
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-16 max-w-5xl">
-          {/* Left: Contact Info (F-pattern primary focus) */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
             className="space-y-8"
           >
-            <div>
+            <motion.div variants={itemVariants}>
               <h3 className="font-display text-2xl font-bold mb-6">Contact Information</h3>
               <div className="space-y-5">
                 <motion.a 
@@ -83,10 +97,9 @@ const ContactSection = () => {
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
-            {/* Process Steps - Building trust */}
-            <div className="pt-8 border-t border-border/50">
+            <motion.div variants={itemVariants} className="pt-8 border-t border-border/50">
               <h4 className="font-display text-lg font-semibold mb-6">How It Works</h4>
               <div className="space-y-4">
                 {[
@@ -100,7 +113,7 @@ const ContactSection = () => {
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: index * 0.1 }}
+                    transition={{ duration: 0.4, delay: 0.5 + index * 0.1 }}
                   >
                     <span className="font-display text-2xl font-bold gradient-text">{step.num}</span>
                     <div>
@@ -110,15 +123,14 @@ const ContactSection = () => {
                   </motion.div>
                 ))}
               </div>
-            </div>
+            </motion.div>
           </motion.div>
 
-          {/* Right: Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.7, delay: 0.3 }}
           >
             <ContactForm />
           </motion.div>
