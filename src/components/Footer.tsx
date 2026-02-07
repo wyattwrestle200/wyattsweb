@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Linkedin } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -21,9 +22,20 @@ const Footer = () => {
             ))}
           </div>
 
-          <p className="text-muted-foreground text-sm font-light">
-            © {new Date().getFullYear()} wyattsweb
-          </p>
+          <div className="flex items-center gap-6">
+            <a
+              href="https://www.linkedin.com/in/wyattjgierer"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-primary transition-colors"
+              aria-label="LinkedIn"
+            >
+              <Linkedin className="w-5 h-5" />
+            </a>
+            <p className="text-muted-foreground text-sm font-light">
+              © {new Date().getFullYear()} wyattsweb
+            </p>
+          </div>
         </div>
       </div>
     </footer>

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
+import { Phone, Mail, MapPin, ArrowRight, Linkedin } from "lucide-react";
 import ContactForm from "./ContactForm";
 
 const containerVariants = {
@@ -57,6 +57,7 @@ const ContactSection = () => {
                 { icon: Phone, label: "Phone", value: "914-471-0267", href: "tel:914-471-0267" },
                 { icon: Mail, label: "Email", value: "wyattswebsites@gmail.com", href: "mailto:wyattswebsites@gmail.com" },
                 { icon: MapPin, label: "Location", value: "Westchester County, NY", href: undefined },
+                { icon: Linkedin, label: "LinkedIn", value: "Wyatt Gierer", href: "https://www.linkedin.com/in/wyattjgierer" },
               ].map((item) => (
                 <motion.div
                   key={item.label}
