@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Sparkles, Heart, Leaf, Gift, Clock } from "lucide-react";
+import spaHero from "@/assets/spa-hero.jpg";
 
 const treatments = [
   { name: "Hot Stone Massage", price: "$120", duration: "90 min", desc: "Heated basalt stones melt tension" },
@@ -11,7 +12,7 @@ const treatments = [
 const SerenitySite = () => {
   return (
     <div className="font-sans">
-      {/* Navbar — soft, luxurious */}
+      {/* Navbar */}
       <div className="bg-[hsl(270,20%,8%)] border-b border-[hsl(270,15%,15%)]">
         <div className="container mx-auto px-6 py-5 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -29,24 +30,19 @@ const SerenitySite = () => {
         </div>
       </div>
 
-      {/* Hero — dreamy, ethereal */}
-      <section className="relative py-36 md:py-52 bg-[hsl(270,25%,5%)] overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] rounded-full bg-[hsl(270,50%,40%/0.08)] blur-[150px]" />
-          <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] rounded-full bg-[hsl(300,40%,40%/0.06)] blur-[120px]" />
-        </div>
-        <div className="container mx-auto px-6 relative z-10 text-center max-w-2xl">
-          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="mb-8">
-            <div className="w-16 h-px bg-gradient-to-r from-transparent via-[hsl(270,50%,60%)] to-transparent mx-auto mb-6" />
+      {/* Hero — immersive image */}
+      <section className="relative h-[70vh] min-h-[500px] overflow-hidden">
+        <img src={spaHero} alt="Luxury spa treatment room" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[hsl(270,25%,5%)] via-[hsl(270,25%,5%/0.5)] to-[hsl(270,25%,5%/0.1)]" />
+        <div className="container mx-auto px-6 relative z-10 h-full flex flex-col justify-end pb-16 max-w-2xl mx-auto text-center">
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="mb-6">
+            <div className="w-16 h-px bg-gradient-to-r from-transparent via-[hsl(270,50%,60%)] to-transparent mx-auto mb-4" />
             <span className="text-[hsl(270,50%,65%)] text-sm tracking-[0.4em] uppercase font-light">Spa & Wellness</span>
           </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.9 }} className="text-5xl md:text-7xl font-extralight text-[hsl(270,20%,90%)] mb-6 leading-tight tracking-wide">
-            Your Escape<br /><span className="font-normal text-[hsl(270,50%,70%)]">Awaits</span>
+          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.9 }} className="text-5xl md:text-7xl font-extralight text-[hsl(270,20%,95%)] mb-8 leading-tight tracking-wide">
+            Serenity Spa
           </motion.h1>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="text-[hsl(270,10%,55%)] text-lg font-light leading-relaxed max-w-lg mx-auto mb-10">
-            Luxury treatments designed to melt away stress and rejuvenate your body, mind, and spirit.
-          </motion.p>
-          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }} className="flex flex-wrap gap-4 justify-center">
+          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="flex flex-wrap gap-4 justify-center">
             <span className="bg-gradient-to-r from-[hsl(270,50%,55%)] to-[hsl(300,40%,55%)] text-white font-medium px-10 py-3.5 rounded-full cursor-default">Book Treatment</span>
             <span className="border border-[hsl(270,30%,25%)] text-[hsl(270,30%,65%)] font-light px-10 py-3.5 rounded-full cursor-default flex items-center gap-2">
               <Gift className="w-4 h-4" /> Gift Cards
@@ -55,7 +51,7 @@ const SerenitySite = () => {
         </div>
       </section>
 
-      {/* Treatments — elegant cards */}
+      {/* Treatments */}
       <section className="py-24 bg-[hsl(270,20%,6%)]">
         <div className="container mx-auto px-6 max-w-4xl">
           <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-center mb-16">

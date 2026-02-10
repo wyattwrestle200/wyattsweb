@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { MapPin, Clock, Star, UtensilsCrossed } from "lucide-react";
+import italianHero from "@/assets/italian-hero.jpg";
 
 const menuItems = [
   { name: "Truffle Risotto", price: "$24", tag: "Chef's Pick" },
@@ -13,7 +14,7 @@ const menuItems = [
 const BellasItalianSite = () => {
   return (
     <div className="font-serif">
-      {/* Navbar — elegant, warm */}
+      {/* Navbar */}
       <div className="bg-[hsl(0,20%,8%)] border-b border-[hsl(0,15%,18%)]">
         <div className="container mx-auto px-6 py-5 flex items-center justify-between">
           <div className="text-center">
@@ -31,24 +32,18 @@ const BellasItalianSite = () => {
         </div>
       </div>
 
-      {/* Hero — elegant with warm tones */}
-      <section className="relative py-32 md:py-48 bg-[hsl(0,20%,6%)] overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-[hsl(0,55%,40%/0.06)] blur-[120px]" />
-          <div className="absolute top-20 right-20 w-[200px] h-[200px] rounded-full bg-[hsl(35,60%,50%/0.05)] blur-[80px]" />
-        </div>
-        <div className="container mx-auto px-6 relative z-10 text-center">
-          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mb-6">
-            <span className="text-[hsl(35,60%,60%)] text-sm tracking-[0.4em] uppercase font-sans">Est. 1987</span>
+      {/* Hero — full-width image with overlay */}
+      <section className="relative h-[70vh] min-h-[500px] overflow-hidden">
+        <img src={italianHero} alt="Bella's Italian dining" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[hsl(0,20%,6%)] via-[hsl(0,20%,6%/0.6)] to-[hsl(0,20%,6%/0.2)]" />
+        <div className="container mx-auto px-6 relative z-10 h-full flex flex-col justify-end pb-16">
+          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mb-4">
+            <span className="text-[hsl(35,60%,60%)] text-sm tracking-[0.4em] uppercase font-sans">Est. 1987 · Family Recipes · Three Generations</span>
           </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.8 }} className="text-5xl md:text-8xl font-bold italic text-[hsl(35,50%,85%)] mb-4 leading-tight">
-            Taste the<br />Tradition
+          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.8 }} className="text-5xl md:text-7xl font-bold italic text-[hsl(35,50%,90%)] mb-6">
+            Bella's Italian Kitchen
           </motion.h1>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="w-20 h-px bg-[hsl(0,55%,45%)] mx-auto my-8" />
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="text-[hsl(0,10%,55%)] text-lg max-w-md mx-auto leading-relaxed font-sans font-light">
-            Handmade pasta, wood-fired pizza, and family recipes passed down for three generations.
-          </motion.p>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }} className="flex flex-wrap gap-4 justify-center mt-10 font-sans">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="flex flex-wrap gap-4 font-sans">
             <span className="bg-[hsl(0,55%,45%)] text-[hsl(0,20%,95%)] font-semibold px-8 py-3 rounded-full cursor-default">View Menu</span>
             <span className="border border-[hsl(35,40%,30%)] text-[hsl(35,50%,70%)] font-medium px-8 py-3 rounded-full cursor-default">Make Reservation</span>
           </motion.div>
@@ -71,7 +66,7 @@ const BellasItalianSite = () => {
         </div>
       </div>
 
-      {/* Menu section — elegant list */}
+      {/* Menu section */}
       <section className="py-24 bg-[hsl(0,20%,6%)]">
         <div className="container mx-auto px-6 max-w-2xl">
           <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-center mb-14">
