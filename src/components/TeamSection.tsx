@@ -66,7 +66,7 @@ const TeamSection = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-2 gap-8 max-w-2xl"
+          className="grid grid-cols-2 gap-8 w-full"
         >
           {team.map((member) => (
             <motion.div
