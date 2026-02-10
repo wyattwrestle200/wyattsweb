@@ -270,7 +270,7 @@ const PricingSection = () => {
           <div className="absolute inset-0 border-2 border-primary/30 rounded-2xl" />
 
           <div className="relative p-10 md:p-14 text-center">
-            <span className="text-3xl mb-4 block">💥</span>
+            
             <h3 className="font-display text-3xl md:text-4xl font-extrabold mb-4">
               Best Value Bundle
             </h3>
