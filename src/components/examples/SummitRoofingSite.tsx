@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Shield, Phone, Star, CheckCircle, HardHat, CloudRain, Home, Wrench } from "lucide-react";
+import roofingHero from "@/assets/roofing-hero.jpg";
 
 const SummitRoofingSite = () => {
   return (
@@ -24,29 +25,30 @@ const SummitRoofingSite = () => {
         </div>
       </div>
 
-      {/* Hero — bold, trust-focused */}
-      <section className="relative py-28 md:py-40 bg-[hsl(30,40%,8%)] overflow-hidden">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImEiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCI+PHBhdGggZD0iTTAgMzBMMzAgMEw2MCAzMEwzMCA2MFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCBmaWxsPSJ1cmwoI2EpIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIi8+PC9zdmc+')] opacity-50" />
-        <div className="absolute top-10 right-10 w-[300px] h-[300px] rounded-full bg-[hsl(30,70%,50%/0.08)] blur-[100px]" />
-        
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-3xl">
+      {/* Hero — split layout with image */}
+      <section className="relative bg-[hsl(30,40%,8%)] overflow-hidden">
+        <div className="container mx-auto px-6 grid md:grid-cols-2 gap-0 items-center">
+          <div className="py-20 md:py-28 relative z-10">
             <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="flex items-center gap-2 mb-6">
               <Shield className="w-5 h-5 text-[hsl(30,70%,50%)]" />
               <span className="text-sm font-semibold text-[hsl(30,70%,55%)] uppercase tracking-wider">Licensed & Insured</span>
             </motion.div>
-            <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.7 }} className="text-5xl md:text-7xl font-extrabold text-[hsl(30,10%,92%)] leading-[1.05] mb-6">
-              Protect What<br />
-              <span className="text-[hsl(30,70%,50%)]">Matters Most</span>
+            <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.7 }} className="text-5xl md:text-6xl font-extrabold text-[hsl(30,10%,92%)] leading-[1.05] mb-6">
+              Hudson Valley's<br />
+              <span className="text-[hsl(30,70%,50%)]">Trusted Roofers</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-[hsl(30,10%,60%)] text-lg max-w-xl mb-8 leading-relaxed">
-              Expert roofing for the Hudson Valley. From storm repairs to full replacements — done right, on time, every time.
+              Expert roofing from storm repairs to full replacements — done right, on time, every time.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="flex flex-wrap gap-4">
               <span className="bg-[hsl(30,70%,50%)] text-[hsl(30,40%,8%)] font-bold px-8 py-3 rounded-lg cursor-default text-base">Get Free Estimate</span>
               <span className="border-2 border-[hsl(30,30%,25%)] text-[hsl(30,10%,70%)] font-semibold px-8 py-3 rounded-lg cursor-default text-base">View Our Work</span>
             </motion.div>
           </div>
+          <motion.div initial={{ opacity: 0, scale: 1.05 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3, duration: 0.8 }} className="relative h-full min-h-[400px] hidden md:block">
+            <img src={roofingHero} alt="Professional roofer at work" className="absolute inset-0 w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[hsl(30,40%,8%)] via-[hsl(30,40%,8%/0.4)] to-transparent" />
+          </motion.div>
         </div>
       </section>
 
@@ -67,7 +69,7 @@ const SummitRoofingSite = () => {
         </div>
       </div>
 
-      {/* Services — card grid */}
+      {/* Services */}
       <section className="py-24 bg-[hsl(30,20%,6%)]">
         <div className="container mx-auto px-6">
           <motion.h2 initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-3xl md:text-4xl font-bold text-[hsl(30,10%,90%)] mb-12 text-center">

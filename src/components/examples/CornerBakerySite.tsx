@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { CakeSlice, Clock, MapPin, Star, ShoppingBag, Heart } from "lucide-react";
+import bakeryHero from "@/assets/bakery-hero.jpg";
 
 const specials = [
   { name: "Sourdough Loaf", price: "$8", badge: "Bestseller", desc: "24-hour fermented, crispy crust" },
@@ -11,7 +12,7 @@ const specials = [
 const CornerBakerySite = () => {
   return (
     <div className="font-sans">
-      {/* Navbar — playful, warm */}
+      {/* Navbar */}
       <div className="bg-[hsl(330,25%,8%)] border-b border-[hsl(330,15%,15%)]">
         <div className="container mx-auto px-6 py-5 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -29,30 +30,30 @@ const CornerBakerySite = () => {
         </div>
       </div>
 
-      {/* Hero — warm, inviting, whimsical */}
-      <section className="relative py-32 md:py-44 bg-[hsl(330,25%,5%)] overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-20 left-1/4 w-[300px] h-[300px] rounded-full bg-[hsl(330,55%,45%/0.07)] blur-[120px]" />
-          <div className="absolute bottom-10 right-1/3 w-[250px] h-[250px] rounded-full bg-[hsl(35,60%,50%/0.05)] blur-[100px]" />
-        </div>
-        <div className="container mx-auto px-6 relative z-10 text-center max-w-2xl">
-          <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6 }} className="mb-8">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[hsl(330,55%,55%/0.12)] border border-[hsl(330,40%,30%)]">
-              <Heart className="w-3 h-3 text-[hsl(330,55%,60%)] fill-[hsl(330,55%,60%)]" />
-              <span className="text-xs text-[hsl(330,40%,65%)] font-medium tracking-wide">Baked with love since 2015</span>
-            </div>
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.7 }} className="text-5xl md:text-7xl font-extrabold text-[hsl(330,20%,90%)] mb-5 leading-tight">
-            Baked From Scratch<br />
-            <span className="text-[hsl(330,55%,60%)]">Every Morning</span>
-          </motion.h1>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="text-[hsl(330,10%,55%)] text-lg font-light leading-relaxed max-w-lg mx-auto mb-10">
-            Artisan breads, decadent pastries, and custom cakes made with locally sourced ingredients.
-          </motion.p>
-          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="flex flex-wrap gap-4 justify-center">
-            <span className="bg-[hsl(330,55%,55%)] text-white font-semibold px-8 py-3.5 rounded-full cursor-default">Order Today's Fresh</span>
-            <span className="border border-[hsl(330,30%,25%)] text-[hsl(330,30%,65%)] font-medium px-8 py-3.5 rounded-full cursor-default">Custom Cakes</span>
-          </motion.div>
+      {/* Hero — warm image with overlay */}
+      <section className="relative h-[65vh] min-h-[450px] overflow-hidden">
+        <img src={bakeryHero} alt="Freshly baked bread and pastries" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[hsl(330,25%,5%)] via-[hsl(330,25%,5%/0.7)] to-[hsl(330,25%,5%/0.2)]" />
+        <div className="container mx-auto px-6 relative z-10 h-full flex items-center">
+          <div className="max-w-xl">
+            <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6 }} className="mb-6">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[hsl(330,55%,55%/0.12)] border border-[hsl(330,40%,30%)]">
+                <Heart className="w-3 h-3 text-[hsl(330,55%,60%)] fill-[hsl(330,55%,60%)]" />
+                <span className="text-xs text-[hsl(330,40%,65%)] font-medium tracking-wide">Baked with love since 2015</span>
+              </div>
+            </motion.div>
+            <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.7 }} className="text-5xl md:text-7xl font-extrabold text-[hsl(330,20%,95%)] mb-5 leading-tight">
+              The Corner<br />
+              <span className="text-[hsl(330,55%,60%)]">Bakery</span>
+            </motion.h1>
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="text-[hsl(330,10%,65%)] text-lg font-light leading-relaxed max-w-lg mb-8">
+              Artisan breads, decadent pastries, and custom cakes made with locally sourced ingredients.
+            </motion.p>
+            <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="flex flex-wrap gap-4">
+              <span className="bg-[hsl(330,55%,55%)] text-white font-semibold px-8 py-3.5 rounded-full cursor-default">Order Today's Fresh</span>
+              <span className="border border-[hsl(330,30%,25%)] text-[hsl(330,30%,65%)] font-medium px-8 py-3.5 rounded-full cursor-default">Custom Cakes</span>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -72,7 +73,7 @@ const CornerBakerySite = () => {
         </div>
       </div>
 
-      {/* Today's Specials — card grid with badges */}
+      {/* Today's Specials */}
       <section className="py-24 bg-[hsl(330,22%,5%)]">
         <div className="container mx-auto px-6 max-w-3xl">
           <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-center mb-14">

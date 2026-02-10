@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Wrench, ShieldCheck, Clock, Car, CircleDollarSign, Award, Phone } from "lucide-react";
+import autoHero from "@/assets/auto-hero.jpg";
 
 const services = [
   { icon: Car, name: "Oil Changes & Tune-Ups", price: "From $39" },
@@ -13,7 +14,7 @@ const services = [
 const HudsonAutoSite = () => {
   return (
     <div className="font-sans">
-      {/* Navbar — clean, industrial */}
+      {/* Navbar */}
       <div className="bg-[hsl(199,30%,8%)] border-b border-[hsl(199,20%,14%)]">
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -36,19 +37,18 @@ const HudsonAutoSite = () => {
         </div>
       </div>
 
-      {/* Hero — straightforward, professional */}
-      <section className="relative py-24 md:py-36 bg-[hsl(199,30%,6%)] overflow-hidden">
+      {/* Hero — split with image */}
+      <section className="relative bg-[hsl(199,30%,6%)] overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-1 bg-[hsl(199,70%,45%)]" />
-        <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-[hsl(199,70%,45%/0.03)]" />
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-2xl">
+        <div className="container mx-auto px-6 grid md:grid-cols-2 gap-0 items-center">
+          <div className="py-20 md:py-28 relative z-10">
             <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-[hsl(199,70%,45%/0.12)] mb-8">
               <ShieldCheck className="w-4 h-4 text-[hsl(199,70%,50%)]" />
               <span className="text-xs font-bold text-[hsl(199,70%,55%)] uppercase tracking-wider">ASE Certified</span>
             </motion.div>
             <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.6 }} className="text-5xl md:text-6xl font-extrabold text-[hsl(199,10%,90%)] leading-tight mb-5">
-              Honest Work.<br />
-              <span className="text-[hsl(199,70%,50%)]">Fair Prices.</span>
+              Hudson<br />
+              <span className="text-[hsl(199,70%,50%)]">Auto Repair</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="text-[hsl(199,10%,55%)] text-lg max-w-lg mb-8 leading-relaxed">
               Full-service auto repair with transparent pricing. No surprises, just quality work you can trust.
@@ -58,18 +58,17 @@ const HudsonAutoSite = () => {
               <span className="border border-[hsl(199,20%,20%)] text-[hsl(199,10%,60%)] font-semibold px-8 py-3 rounded cursor-default">Get Estimate</span>
             </motion.div>
           </div>
+          <motion.div initial={{ opacity: 0, scale: 1.05 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3, duration: 0.8 }} className="relative h-full min-h-[400px] hidden md:block">
+            <img src={autoHero} alt="Professional auto repair shop" className="absolute inset-0 w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[hsl(199,30%,6%)] via-[hsl(199,30%,6%/0.3)] to-transparent" />
+          </motion.div>
         </div>
       </section>
 
       {/* Why Choose Us */}
       <div className="bg-[hsl(199,25%,9%)] border-y border-[hsl(199,20%,13%)] py-5">
         <div className="container mx-auto px-6 flex flex-wrap justify-center gap-8 md:gap-14">
-          {[
-            "Upfront Pricing",
-            "Same-Day Service",
-            "Loaner Vehicles",
-            "2-Year Warranty",
-          ].map((p) => (
+          {["Upfront Pricing", "Same-Day Service", "Loaner Vehicles", "2-Year Warranty"].map((p) => (
             <div key={p} className="flex items-center gap-2 text-sm text-[hsl(199,10%,55%)]">
               <div className="w-1.5 h-1.5 rounded-full bg-[hsl(199,70%,50%)]" />
               <span>{p}</span>
@@ -78,7 +77,7 @@ const HudsonAutoSite = () => {
         </div>
       </div>
 
-      {/* Services — clean grid with prices */}
+      {/* Services */}
       <section className="py-24 bg-[hsl(199,30%,5%)]">
         <div className="container mx-auto px-6">
           <motion.h2 initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-3xl font-bold text-[hsl(199,10%,88%)] mb-12 text-center">
