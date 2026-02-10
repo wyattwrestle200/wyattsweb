@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Award, Users, Target, TrendingUp } from "lucide-react";
-import wyattPhoto from "@/assets/wyatt-photo.jpeg";
+import { ArrowUpRight, Award, Users, Target } from "lucide-react";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -32,32 +31,25 @@ const AboutSection = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
-            className="order-2 lg:order-1"
           >
             <motion.span variants={itemVariants} className="text-primary text-sm font-medium uppercase tracking-[0.2em] mb-4 block">
               About
             </motion.span>
             <motion.h2 variants={itemVariants} className="font-display text-5xl md:text-6xl font-extrabold mb-8 tracking-tight">
-              Wyatt<br />
-              <span className="gradient-text">Gierer</span>
+              About<br />
+              <span className="gradient-text">Us</span>
             </motion.h2>
             
             <motion.div variants={itemVariants} className="space-y-5 text-muted-foreground text-lg leading-relaxed font-light">
               <p>
-                Detail-oriented senior at John Jay Cross River High School, 
-                passionate about helping businesses of any size elevate their 
-                online presence.
+                We're passionate about helping businesses of any size elevate their 
+                online presence through clean, modern websites.
               </p>
               <p>
-                I design clean, modern websites using{" "}
+                Using{" "}
                 <span className="text-foreground font-medium">strategic design</span> and 
-                proven <span className="text-foreground font-medium">psychological principles</span> to 
-                attract and convert customers.
-              </p>
-              <p>
-                Grew a social media account from{" "}
-                <span className="gradient-text font-semibold">0 to 19K followers</span> in 
-                2 years — proof I understand what captures attention.
+                proven <span className="text-foreground font-medium">psychological principles</span>, we 
+                attract and convert customers for our clients.
               </p>
             </motion.div>
 
@@ -88,46 +80,6 @@ const AboutSection = () => {
                 </motion.div>
               ))}
             </motion.div>
-          </motion.div>
-
-          {/* Right Column - Photo */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, rotateY: -10 }}
-            whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 1, ease: "easeOut" }}
-            className="relative order-1 lg:order-2"
-            style={{ perspective: "1200px" }}
-          >
-            <div className="relative max-w-md mx-auto lg:ml-auto">
-              <div className="absolute -inset-6 bg-gradient-to-br from-primary/15 via-accent/5 to-transparent rounded-3xl blur-2xl" />
-              
-              <motion.div 
-                className="relative overflow-hidden rounded-2xl"
-                whileHover={{ scale: 1.02, rotateY: 3 }}
-                transition={{ duration: 0.4 }}
-              >
-                <img 
-                  src={wyattPhoto} 
-                  alt="Wyatt Gierer" 
-                  className="w-full h-auto object-cover rounded-2xl"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/20 to-transparent" />
-                
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.6 }}
-                  className="absolute bottom-4 left-4 right-4 glass-card rounded-xl p-4"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
-                    <span className="text-sm font-medium">Available for new projects</span>
-                  </div>
-                </motion.div>
-              </motion.div>
-            </div>
           </motion.div>
         </div>
       </div>
