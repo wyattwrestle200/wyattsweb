@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Linkedin } from "lucide-react";
+import { Linkedin, Crown } from "lucide-react";
 import wyattPhoto from "@/assets/wyatt-photo.jpeg";
 import apolloPhoto from "@/assets/apollo-photo.jpeg";
 
@@ -24,12 +24,14 @@ const team = [
   {
     name: "Wyatt Gierer",
     photo: wyattPhoto,
+    role: "CEO",
     bio: "Detail-oriented senior at John Jay Cross River High School, passionate about helping businesses elevate their online presence. Designs clean, modern websites using strategic design and proven psychological principles to attract and convert customers. Grew a social media account from 0 to 19K followers in 2 years.",
     linkedin: "https://www.linkedin.com/in/wyattjgierer",
   },
   {
     name: "Apollo Alvarez",
     photo: apolloPhoto,
+    role: undefined,
     bio: "A motivated and hardworking senior at Walter Panas High School. Brings experience in customer service, strong communication skills, and a growing passion for motor mechanics. Seeking opportunities to further develop technical abilities while contributing positively to a team-oriented workplace.",
     linkedin: undefined,
   },
@@ -89,8 +91,11 @@ const TeamSection = () => {
               </div>
 
               <div className="flex items-center gap-3 mb-3">
-                <h3 className="font-display text-2xl font-extrabold tracking-tight">
+                <h3 className="font-display text-2xl font-extrabold tracking-tight flex items-center gap-2">
                   {member.name}
+                  {member.role === "CEO" && (
+                    <Crown className="w-5 h-5 text-primary" />
+                  )}
                 </h3>
                 {member.linkedin && (
                   <a
