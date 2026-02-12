@@ -61,8 +61,9 @@ const ContactSection = () => {
               ].map((item) => (
                 <motion.div
                   key={item.label}
+                  whileHover={{ x: 8, scale: 1.02 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   className="group"
-                  whileHover={{ x: 5 }}
                 >
                   {item.href ? (
                     <a href={item.href} className="flex items-center gap-5 p-5 rounded-xl border border-border/50 bg-card/30 hover:border-primary/30 transition-all duration-300">

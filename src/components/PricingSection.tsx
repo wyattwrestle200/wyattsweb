@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Check, Star, Zap, ArrowRight } from "lucide-react";
 import AnimatedButton from "./AnimatedButton";
+import InteractiveCard from "./InteractiveCard";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -120,56 +121,58 @@ const PricingCard = ({
   };
 
   return (
-    <motion.div
-      variants={itemVariants}
-      whileHover={{ y: -6, scale: 1.02 }}
-      transition={{ duration: 0.3 }}
-      className={`relative rounded-2xl p-8 flex flex-col h-full transition-all duration-500 ${
-        popular
-          ? "bg-primary/10 border-2 border-primary/40 shadow-[0_0_40px_hsl(160_84%_39%/0.15)]"
-          : "bg-card/50 border border-border/30 hover:border-primary/20"
-      }`}
-    >
-      {popular && (
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-4 py-1 rounded-full bg-primary text-primary-foreground text-xs font-bold uppercase tracking-widest">
-          <Star className="w-3 h-3" /> Most Popular
-        </div>
-      )}
-
-      <div className="mb-6">
-        <h3 className="font-display text-xl font-bold mb-2">{name}</h3>
-        {description && (
-          <p className="text-muted-foreground text-sm font-light leading-relaxed">{description}</p>
-        )}
-      </div>
-
-      <div className="mb-6">
-        <span className="font-display text-4xl font-extrabold gradient-text">{price}</span>
-        <span className="text-muted-foreground text-sm ml-1">{period}</span>
-      </div>
-
-      <ul className="space-y-3 mb-8 flex-1">
-        {features.map((feature) => (
-          <li key={feature} className="flex items-start gap-3 text-sm">
-            <Check className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-            <span className="text-muted-foreground">{feature}</span>
-          </li>
-        ))}
-      </ul>
-
-      {note && (
-        <p className="text-xs text-muted-foreground/70 italic mb-6">{note}</p>
-      )}
-
-      <AnimatedButton
-        variant={popular ? "hero" : "heroOutline"}
-        size="lg"
-        className="w-full"
-        onClick={scrollToContact}
+    <InteractiveCard glowColor={popular ? "hsl(160, 84%, 39%)" : "hsl(45, 93%, 58%)"}>
+      <motion.div
+        variants={itemVariants}
+        whileHover={{ y: -6 }}
+        transition={{ duration: 0.3 }}
+        className={`relative rounded-2xl p-8 flex flex-col h-full transition-all duration-500 ${
+          popular
+            ? "bg-primary/10 border-2 border-primary/40 shadow-[0_0_40px_hsl(160_84%_39%/0.15)]"
+            : "bg-card/50 border border-border/30 hover:border-primary/20"
+        }`}
       >
-        Get Started <ArrowRight className="w-4 h-4" />
-      </AnimatedButton>
-    </motion.div>
+        {popular && (
+          <div className="absolute -top-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-4 py-1 rounded-full bg-primary text-primary-foreground text-xs font-bold uppercase tracking-widest">
+            <Star className="w-3 h-3" /> Most Popular
+          </div>
+        )}
+
+        <div className="mb-6">
+          <h3 className="font-display text-xl font-bold mb-2">{name}</h3>
+          {description && (
+            <p className="text-muted-foreground text-sm font-light leading-relaxed">{description}</p>
+          )}
+        </div>
+
+        <div className="mb-6">
+          <span className="font-display text-4xl font-extrabold gradient-text">{price}</span>
+          <span className="text-muted-foreground text-sm ml-1">{period}</span>
+        </div>
+
+        <ul className="space-y-3 mb-8 flex-1">
+          {features.map((feature) => (
+            <li key={feature} className="flex items-start gap-3 text-sm">
+              <Check className="w-4 h-4 text-primary mt-0.5 shrink-0" />
+              <span className="text-muted-foreground">{feature}</span>
+            </li>
+          ))}
+        </ul>
+
+        {note && (
+          <p className="text-xs text-muted-foreground/70 italic mb-6">{note}</p>
+        )}
+
+        <AnimatedButton
+          variant={popular ? "hero" : "heroOutline"}
+          size="lg"
+          className="w-full"
+          onClick={scrollToContact}
+        >
+          Get Started <ArrowRight className="w-4 h-4" />
+        </AnimatedButton>
+      </motion.div>
+    </InteractiveCard>
   );
 };
 
