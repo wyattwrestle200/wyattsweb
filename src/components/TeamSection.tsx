@@ -77,9 +77,10 @@ const TeamSection = () => {
               <div className="relative overflow-hidden rounded-2xl mb-6">
                 <div className="absolute -inset-4 bg-gradient-to-br from-primary/10 via-accent/5 to-transparent rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <motion.div
-                  whileHover={{ scale: 1.03 }}
-                  transition={{ duration: 0.4 }}
+                  whileHover={{ scale: 1.05, rotateY: 5 }}
+                  transition={{ duration: 0.4, type: "spring", stiffness: 200 }}
                   className="relative"
+                  style={{ transformStyle: "preserve-3d" }}
                 >
                   <img
                     src={member.photo}
@@ -87,6 +88,10 @@ const TeamSection = () => {
                     className="w-full aspect-[3/4] object-cover rounded-2xl"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent rounded-2xl" />
+                  <motion.div
+                    className="absolute inset-0 rounded-2xl border-2 border-primary/0 group-hover:border-primary/30 transition-all duration-500"
+                    whileHover={{ boxShadow: "0 0 40px hsl(160 84% 39% / 0.2)" }}
+                  />
                 </motion.div>
               </div>
 

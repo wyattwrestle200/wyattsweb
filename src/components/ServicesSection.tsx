@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Globe, Palette, TrendingUp, Smartphone, Search, Zap, LucideIcon } from "lucide-react";
+import InteractiveCard from "./InteractiveCard";
 
 const services = [
   {
@@ -96,29 +97,35 @@ const ServicesSection = () => {
               variants={itemVariants}
               className="group"
             >
-              <motion.div 
-                className="h-full p-8 md:p-10 bg-card/50 hover:bg-card transition-all duration-500 relative overflow-hidden"
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.3 }}
-              >
-                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                
-                <div className="flex items-start justify-between mb-8">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
-                    <service.icon className="w-6 h-6 text-primary" />
+              <InteractiveCard>
+                <motion.div 
+                  className="h-full p-8 md:p-10 bg-card/50 hover:bg-card transition-all duration-500 relative overflow-hidden"
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  
+                  <div className="flex items-start justify-between mb-8">
+                    <motion.div 
+                      className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300"
+                      whileHover={{ rotate: 360 }}
+                      transition={{ duration: 0.6 }}
+                    >
+                      <service.icon className="w-6 h-6 text-primary" />
+                    </motion.div>
+                    <span className="font-display text-4xl font-extrabold text-muted/30 group-hover:text-primary/20 transition-colors duration-300">
+                      {service.num}
+                    </span>
                   </div>
-                  <span className="font-display text-4xl font-extrabold text-muted/30 group-hover:text-primary/20 transition-colors duration-300">
-                    {service.num}
-                  </span>
-                </div>
-                
-                <h3 className="font-display text-2xl font-bold mb-3 tracking-tight">
-                  {service.title}
-                </h3>
-                <p className="text-muted-foreground leading-relaxed font-light">
-                  {service.description}
-                </p>
-              </motion.div>
+                  
+                  <h3 className="font-display text-2xl font-bold mb-3 tracking-tight">
+                    {service.title}
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed font-light">
+                    {service.description}
+                  </p>
+                </motion.div>
+              </InteractiveCard>
             </motion.div>
           ))}
         </motion.div>
