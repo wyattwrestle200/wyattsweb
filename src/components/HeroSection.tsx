@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, Zap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import AnimatedButton from "./AnimatedButton";
 import HeroScene from "./HeroScene";
@@ -9,18 +9,18 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.3,
+      staggerChildren: 0.12,
+      delayChildren: 0.2,
     },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, ease: "easeOut" as const },
+    transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] as const },
   },
 };
 
@@ -31,52 +31,49 @@ const HeroSection = () => {
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* 3D Scene */}
       <HeroScene />
-
-      {/* Gradient overlays */}
       <div className="absolute inset-0 hero-glow z-[1]" />
-      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-background to-transparent z-[1]" />
+      <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-background to-transparent z-[1]" />
 
       <div className="container mx-auto px-6 pt-32 pb-20 relative z-10">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="max-w-4xl"
+          className="max-w-5xl"
         >
-          {/* Badge */}
-          <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-card mb-10 border border-primary/20">
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span className="text-sm font-medium text-foreground tracking-wide">
+          {/* Eyebrow */}
+          <motion.div variants={itemVariants} className="flex items-center gap-4 mb-8">
+            <div className="editorial-line" />
+            <span className="text-xs font-medium text-primary uppercase tracking-[0.3em]">
               Web Design Studio
             </span>
           </motion.div>
 
-          {/* Main Heading */}
+          {/* Main Heading — oversized editorial type */}
           <motion.h1
             variants={itemVariants}
-            className="font-display text-6xl md:text-8xl lg:text-9xl font-extrabold leading-[0.95] mb-8 tracking-tight"
+            className="font-display text-[clamp(3rem,10vw,8rem)] font-black leading-[0.9] mb-8 tracking-tighter"
           >
-            Build{" "}
-            <span className="gradient-text">digital</span>
+            We craft
             <br />
-            experiences
+            <span className="gradient-text">digital</span>{" "}
+            <span className="text-muted-foreground font-light italic">presence</span>
           </motion.h1>
 
           {/* Subheading */}
           <motion.p
             variants={itemVariants}
-            className="text-lg md:text-xl text-muted-foreground max-w-lg mb-12 leading-relaxed font-light"
+            className="text-base md:text-lg text-muted-foreground max-w-md mb-10 leading-relaxed"
           >
-            Strategic websites that capture attention instantly 
-            and turn visitors into loyal customers.
+            Strategic websites engineered to capture attention 
+            and convert visitors into customers.
           </motion.p>
 
-          {/* CTA Buttons */}
+          {/* CTA row */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-col sm:flex-row items-start gap-4 mb-20"
+            className="flex flex-col sm:flex-row items-start gap-3 mb-20"
           >
             <AnimatedButton variant="hero" size="xl" onClick={scrollToContact} className="cta-hotspot">
               Start Your Project
@@ -89,28 +86,28 @@ const HeroSection = () => {
             </Link>
           </motion.div>
 
-          {/* Stats */}
+          {/* Stats — horizontal editorial strip */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-wrap gap-16 pt-10 border-t border-border/30"
+            className="flex gap-0 border-t border-border/40"
           >
             {[
               { value: "19K+", label: "Followers" },
               { value: "2+", label: "Years" },
               { value: "100%", label: "Satisfaction" },
             ].map((stat, index) => (
-              <motion.div 
-                key={index} 
-                className="group cursor-default"
+              <motion.div
+                key={index}
+                className="flex-1 py-6 pr-6 border-r border-border/40 last:border-r-0 group cursor-default"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 1.2 + index * 0.15 }}
-                whileHover={{ y: -3 }}
+                transition={{ duration: 0.5, delay: 1.0 + index * 0.1 }}
+                whileHover={{ y: -2 }}
               >
-                <div className="font-display text-4xl md:text-5xl font-extrabold gradient-text mb-1">
+                <div className="font-display text-3xl md:text-4xl font-black gradient-text mb-1">
                   {stat.value}
                 </div>
-                <div className="text-sm text-muted-foreground uppercase tracking-widest font-medium">
+                <div className="text-[10px] text-muted-foreground uppercase tracking-[0.25em] font-medium">
                   {stat.label}
                 </div>
               </motion.div>
@@ -127,11 +124,11 @@ const HeroSection = () => {
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
       >
         <motion.div
-          animate={{ y: [0, 10, 0] }}
+          animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
-          className="w-6 h-10 rounded-full border-2 border-primary/30 flex items-start justify-center pt-2"
+          className="w-5 h-9 rounded-full border border-primary/30 flex items-start justify-center pt-2"
         >
-          <motion.div className="w-1 h-2 rounded-full bg-primary" />
+          <motion.div className="w-0.5 h-1.5 rounded-full bg-primary" />
         </motion.div>
       </motion.div>
     </section>
