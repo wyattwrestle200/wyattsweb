@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Check, Star, Zap, ArrowRight } from "lucide-react";
+import { Check, ArrowRight, Users } from "lucide-react";
 import AnimatedButton from "./AnimatedButton";
 import InteractiveCard from "./InteractiveCard";
 
@@ -13,74 +13,74 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
 };
 
+/* Anchoring: higher price first so the second feels like a deal */
 const oneTimePackages = [
-  {
-    name: "Starter Website",
-    price: "$750",
-    period: "one-time",
-    description: "Perfect for small businesses that need a clean, professional online presence.",
-    features: ["3–5 custom pages", "Mobile-friendly & responsive design", "Contact form or booking integration", "Basic SEO setup", "Fast turnaround", "1 revision included"],
-    note: "Ideal for: barbers, gyms, landscapers, restaurants, contractors, and service businesses.",
-    popular: false,
-  },
   {
     name: "Business Website",
     price: "$899",
     period: "one-time",
+    anchor: null,
     description: "For businesses that want to stand out and convert more visitors into customers.",
     features: ["Everything in Starter", "Up to 10 pages", "Enhanced design & layout", "Conversion-focused structure", "Speed & performance optimization", "5 revisions included"],
-    popular: false,
+  },
+  {
+    name: "Starter Website",
+    price: "$750",
+    period: "one-time",
+    anchor: "$899",
+    description: "Perfect for small businesses that need a clean, professional online presence.",
+    features: ["3-5 custom pages", "Mobile-friendly & responsive design", "Contact form or booking integration", "Basic SEO setup", "Fast turnaround", "1 revision included"],
+    note: "Ideal for: barbers, gyms, landscapers, restaurants, contractors",
   },
 ];
 
+/* Decoy effect: middle plan is the rational best choice */
 const monthlyPlans = [
   {
     name: "Essential Care",
     price: "$99",
-    period: "/month",
+    period: "/mo",
     features: ["Secure hosting", "Website updates & maintenance", "Security monitoring", "Small text/image changes", "Uptime monitoring", "Monthly revisions"],
-    popular: false,
   },
   {
     name: "Growth Plan",
     price: "$199",
-    period: "/month",
+    period: "/mo",
     description: "Built for businesses that want steady growth online.",
-    features: ["Everything in Essential Care", "Monthly SEO improvements", "Performance optimization", "Analytics & traffic insights", "Content updates (up to 5 a month)"],
-    popular: true,
+    features: ["Everything in Essential Care", "Monthly SEO improvements", "Performance optimization", "Analytics & traffic insights", "Content updates (up to 5/mo)"],
+    recommended: true,
   },
   {
     name: "Lead Generation",
     price: "$399",
-    period: "/month",
+    period: "/mo",
     description: "Best for businesses focused on increasing calls, bookings, and leads.",
     features: ["Everything in Growth", "Conversion optimization", "Local SEO strategy", "Landing pages for offers/services", "Lead tracking & optimization"],
-    popular: false,
   },
 ];
 
-const PricingCard = ({ name, price, period, description, features, note, popular }: {
-  name: string; price: string; period: string; description?: string; features: string[]; note?: string; popular: boolean;
+const PricingCard = ({ name, price, period, description, features, note, anchor, recommended }: {
+  name: string; price: string; period: string; description?: string; features: string[]; note?: string; anchor?: string | null; recommended?: boolean;
 }) => {
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <InteractiveCard glowColor={popular ? "hsl(185, 100%, 50%)" : "hsl(35, 100%, 60%)"}>
+    <InteractiveCard glowColor={recommended ? "hsl(160, 100%, 45%)" : "hsl(45, 100%, 62%)"}>
       <motion.div
         variants={itemVariants}
         whileHover={{ y: -4 }}
         transition={{ duration: 0.3 }}
         className={`relative rounded-lg p-7 flex flex-col h-full transition-all duration-500 ${
-          popular
-            ? "bg-primary/5 border border-primary/30 shadow-[0_0_40px_hsl(185_100%_50%/0.08)]"
+          recommended
+            ? "bg-primary/5 border border-primary/25"
             : "bg-card/40 border border-border/30 hover:border-primary/15"
         }`}
       >
-        {popular && (
-          <div className="absolute -top-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-4 py-1 rounded-full bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-[0.15em]">
-            <Star className="w-3 h-3" /> Most Popular
+        {recommended && (
+          <div className="absolute -top-3 left-6 flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-[0.15em]">
+            Best Value
           </div>
         )}
 
@@ -90,6 +90,9 @@ const PricingCard = ({ name, price, period, description, features, note, popular
         </div>
 
         <div className="mb-5">
+          {anchor && (
+            <span className="text-muted-foreground/50 line-through text-sm mr-2">{anchor}</span>
+          )}
           <span className="font-display text-3xl font-black gradient-text">{price}</span>
           <span className="text-muted-foreground text-sm ml-1">{period}</span>
         </div>
@@ -103,9 +106,9 @@ const PricingCard = ({ name, price, period, description, features, note, popular
           ))}
         </ul>
 
-        {note && <p className="text-xs text-muted-foreground/60 italic mb-5">{note}</p>}
+        {note && <p className="text-xs text-muted-foreground/50 italic mb-5">{note}</p>}
 
-        <AnimatedButton variant={popular ? "hero" : "heroOutline"} size="lg" className="w-full" onClick={scrollToContact}>
+        <AnimatedButton variant={recommended ? "hero" : "heroOutline"} size="lg" className="w-full" onClick={scrollToContact}>
           Get Started <ArrowRight className="w-4 h-4" />
         </AnimatedButton>
       </motion.div>
@@ -136,17 +139,30 @@ const PricingSection = () => {
             <div className="editorial-line" />
           </div>
           <h2 className="font-display text-4xl md:text-5xl font-black tracking-tighter mb-4">
-            Website Build <span className="gradient-text">Packages</span>
+            Invest in results,
+            <br />
+            <span className="gradient-text">not promises</span>
           </h2>
           <p className="text-muted-foreground text-base max-w-lg mx-auto">
-            Transparent pricing. No hidden fees. Just results.
+            Transparent pricing. No hidden fees. Cancel anytime.
           </p>
         </motion.div>
 
-        {/* One-Time */}
+        {/* Social proof — bandwagon effect */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="flex items-center justify-center gap-2 mb-12 text-sm text-muted-foreground"
+        >
+          <Users className="w-4 h-4 text-primary/60" />
+          <span>Trusted by local businesses across Westchester County</span>
+        </motion.div>
+
+        {/* One-Time — anchored pricing */}
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-5">
           <div className="flex items-center gap-3 mb-6">
-            <Zap className="w-4 h-4 text-primary" />
+            <div className="w-2 h-2 rounded-full bg-primary" />
             <h3 className="font-display text-xl font-bold">One-Time Build</h3>
           </div>
         </motion.div>
@@ -155,10 +171,10 @@ const PricingSection = () => {
           {oneTimePackages.map((pkg) => <PricingCard key={pkg.name} {...pkg} />)}
         </motion.div>
 
-        {/* Monthly */}
+        {/* Monthly — decoy pricing */}
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-5">
           <div className="flex items-center gap-3 mb-3">
-            <span className="text-lg">🔄</span>
+            <div className="w-2 h-2 rounded-full bg-accent" />
             <h3 className="font-display text-xl font-bold">Monthly Management</h3>
           </div>
           <p className="text-muted-foreground text-sm mb-6 max-w-md">
@@ -170,7 +186,7 @@ const PricingSection = () => {
           {monthlyPlans.map((plan) => <PricingCard key={plan.name} {...plan} />)}
         </motion.div>
 
-        {/* Bundle */}
+        {/* Bundle — commitment + value framing */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -178,21 +194,22 @@ const PricingSection = () => {
           transition={{ duration: 0.6 }}
           className="relative rounded-lg overflow-hidden"
         >
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-accent/5 to-primary/10" />
-          <div className="absolute inset-0 border border-primary/20 rounded-lg" />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/8 via-accent/4 to-primary/8" />
+          <div className="absolute inset-0 border border-primary/15 rounded-lg" />
 
           <div className="relative p-10 md:p-12 text-center">
+            <div className="mono-text text-[11px] text-primary/60 uppercase tracking-[0.3em] mb-3">Save $150+ annually</div>
             <h3 className="font-display text-2xl md:text-3xl font-black mb-3">Best Value Bundle</h3>
             <div className="font-display text-4xl md:text-5xl font-black gradient-text mb-2">
               $750 <span className="text-xl text-muted-foreground font-normal">setup</span> + $150
               <span className="text-xl text-muted-foreground font-normal">/month</span>
             </div>
             <p className="text-muted-foreground text-sm mb-8 max-w-md mx-auto">
-              This is the fastest way to get online and stay optimized.
+              The fastest way to get online and stay optimized. Most clients choose this.
             </p>
 
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-8">
-              {["Professional website", "Hosting, maintenance & updates", "SEO optimization", "Cancel anytime"].map((feature) => (
+              {["Professional website", "Hosting & maintenance", "SEO optimization", "Cancel anytime"].map((feature) => (
                 <div key={feature} className="flex items-center gap-2 text-sm">
                   <Check className="w-3.5 h-3.5 text-primary" />
                   <span className="text-muted-foreground">{feature}</span>

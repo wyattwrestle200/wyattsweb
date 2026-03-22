@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, ArrowRight, Linkedin } from "lucide-react";
+import { Phone, Mail, MapPin, ArrowRight, Linkedin, Shield, Clock } from "lucide-react";
 import ContactForm from "./ContactForm";
 
 const containerVariants = {
@@ -30,11 +30,22 @@ const ContactSection = () => {
             <span className="text-primary text-xs font-medium uppercase tracking-[0.3em]">Contact</span>
           </div>
           <h2 className="font-display text-4xl md:text-5xl font-black mb-4 tracking-tighter">
-            Let's <span className="gradient-text">talk</span>
+            Ready to stop <span className="gradient-text">losing leads?</span>
           </h2>
           <p className="text-muted-foreground text-base">
-            Ready to transform your online presence? Let's build something great together.
+            Book a free website audit. We'll show you exactly what's costing you customers — no strings attached.
           </p>
+          {/* Reciprocity + low commitment */}
+          <div className="flex items-center gap-4 mt-4 text-xs text-muted-foreground">
+            <div className="flex items-center gap-1.5">
+              <Shield className="w-3 h-3 text-primary/60" />
+              <span>No obligation</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <Clock className="w-3 h-3 text-primary/60" />
+              <span>48hr response</span>
+            </div>
+          </div>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-16 max-w-5xl">
@@ -85,15 +96,15 @@ const ContactSection = () => {
             </motion.div>
 
             <motion.div variants={itemVariants} className="pt-6 border-t border-border/30">
-              <h4 className="font-display text-lg font-bold mb-6 tracking-tight">Process</h4>
+              <h4 className="font-display text-lg font-bold mb-6 tracking-tight">How it works</h4>
               <div className="space-y-5">
                 {[
-                  { num: "01", title: "Discovery", desc: "We discuss your vision and goals" },
-                  { num: "02", title: "Design", desc: "I create your custom website" },
-                  { num: "03", title: "Launch", desc: "Your site goes live and converts" },
+                  { num: "01", title: "Free Audit", desc: "We analyze your current site and competitors" },
+                  { num: "02", title: "Custom Strategy", desc: "A design plan tailored to your goals" },
+                  { num: "03", title: "Launch & Grow", desc: "Your site goes live and starts converting" },
                 ].map((step) => (
                   <div key={step.num} className="flex items-start gap-4">
-                    <span className="font-display text-2xl font-black gradient-text leading-none">{step.num}</span>
+                    <span className="font-display text-2xl font-black gradient-text leading-none mono-text">{step.num}</span>
                     <div>
                       <p className="font-semibold text-sm mb-0.5">{step.title}</p>
                       <p className="text-sm text-muted-foreground">{step.desc}</p>

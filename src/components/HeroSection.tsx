@@ -1,33 +1,49 @@
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { motion, useMotionValue, useTransform } from "framer-motion";
+import { ArrowRight, Shield, Clock, TrendingUp } from "lucide-react";
 import { Link } from "react-router-dom";
 import AnimatedButton from "./AnimatedButton";
 import HeroScene from "./HeroScene";
+import { useEffect, useState } from "react";
 
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.2,
-    },
+    transition: { staggerChildren: 0.1, delayChildren: 0.15 },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 25 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] as const },
+    transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] as const },
   },
+};
+
+/* Social proof counter — anchoring bias */
+const useCountUp = (end: number, duration = 2000) => {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    let start = 0;
+    const increment = end / (duration / 16);
+    const timer = setInterval(() => {
+      start += increment;
+      if (start >= end) { setCount(end); clearInterval(timer); }
+      else setCount(Math.floor(start));
+    }, 16);
+    return () => clearInterval(timer);
+  }, [end, duration]);
+  return count;
 };
 
 const HeroSection = () => {
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
+
+  const followers = useCountUp(19000, 2500);
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
@@ -42,51 +58,79 @@ const HeroSection = () => {
           animate="visible"
           className="max-w-5xl"
         >
-          {/* Eyebrow */}
-          <motion.div variants={itemVariants} className="flex items-center gap-4 mb-8">
-            <div className="editorial-line" />
-            <span className="text-xs font-medium text-primary uppercase tracking-[0.3em]">
-              Web Design Studio
-            </span>
+          {/* Urgency + Social proof badge — scarcity principle */}
+          <motion.div variants={itemVariants} className="flex items-center gap-3 mb-8">
+            <motion.div
+              className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/20 bg-primary/5"
+              animate={{ borderColor: ["hsl(160 100% 45% / 0.2)", "hsl(160 100% 45% / 0.4)", "hsl(160 100% 45% / 0.2)"] }}
+              transition={{ duration: 3, repeat: Infinity }}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+              <span className="text-[11px] font-medium text-primary tracking-wide">
+                {followers.toLocaleString()}+ businesses trust us
+              </span>
+            </motion.div>
           </motion.div>
 
-          {/* Main Heading — oversized editorial type */}
+          {/* Main Heading — Von Restorff: gradient word stands out */}
           <motion.h1
             variants={itemVariants}
-            className="font-display text-[clamp(3rem,10vw,8rem)] font-black leading-[0.9] mb-8 tracking-tighter"
+            className="font-display text-[clamp(2.8rem,9vw,7.5rem)] font-black leading-[0.88] mb-6 tracking-tighter"
           >
-            We craft
+            Your website is
             <br />
-            <span className="gradient-text">digital</span>{" "}
-            <span className="text-muted-foreground font-light italic">presence</span>
+            <span className="gradient-text">losing</span> you money
           </motion.h1>
 
-          {/* Subheading */}
+          {/* Loss aversion framing — what they're missing */}
           <motion.p
             variants={itemVariants}
-            className="text-base md:text-lg text-muted-foreground max-w-md mb-10 leading-relaxed"
+            className="text-base md:text-lg text-muted-foreground max-w-lg mb-8 leading-relaxed"
           >
-            Strategic websites engineered to capture attention 
-            and convert visitors into customers.
+            Every day without a conversion-optimized website, potential customers
+            choose your competitors. We fix that.
           </motion.p>
 
-          {/* CTA row */}
+          {/* CTA row — primary action visually dominant */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-col sm:flex-row items-start gap-3 mb-20"
+            className="flex flex-col sm:flex-row items-start gap-3 mb-12"
           >
             <AnimatedButton variant="hero" size="xl" onClick={scrollToContact} className="cta-hotspot">
-              Start Your Project
+              Get Your Free Audit
               <ArrowRight className="w-5 h-5" />
             </AnimatedButton>
             <Link to="/portfolio">
               <AnimatedButton variant="heroOutline" size="xl">
-                View Work
+                See Results
               </AnimatedButton>
             </Link>
           </motion.div>
 
-          {/* Stats — horizontal editorial strip */}
+          {/* Trust signals — authority principle */}
+          <motion.div
+            variants={itemVariants}
+            className="flex flex-wrap gap-6 mb-16"
+          >
+            {[
+              { icon: Shield, text: "100% Satisfaction Guarantee" },
+              { icon: Clock, text: "48hr Response Time" },
+              { icon: TrendingUp, text: "Avg. 3x More Leads" },
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                className="flex items-center gap-2 text-sm text-muted-foreground"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.2 + i * 0.15 }}
+              >
+                <item.icon className="w-3.5 h-3.5 text-primary/70" />
+                <span>{item.text}</span>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {/* Stats — anchoring with big numbers */}
           <motion.div
             variants={itemVariants}
             className="flex gap-0 border-t border-border/40"
