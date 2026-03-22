@@ -3,8 +3,8 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, MeshDistortMaterial } from "@react-three/drei";
 import * as THREE from "three";
 
-const PRIMARY = "#00d4ff";
-const ACCENT = "#f5a623";
+const PRIMARY = "#00e68a";
+const ACCENT = "#f0a830";
 
 const FloatingTorus = ({ position, color, speed = 1 }: { position: [number, number, number]; color: string; speed?: number }) => {
   const meshRef = useRef<THREE.Mesh>(null);
