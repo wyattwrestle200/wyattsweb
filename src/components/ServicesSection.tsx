@@ -1,14 +1,14 @@
 import { motion } from "framer-motion";
-import { Globe, Palette, TrendingUp, Smartphone, Search, Zap, LucideIcon } from "lucide-react";
+import { Globe, Palette, TrendingUp, Smartphone, Search, Zap, ArrowUpRight } from "lucide-react";
 import InteractiveCard from "./InteractiveCard";
 
 const services = [
-  { icon: Globe, title: "Web Design", description: "Unique, branded websites built from the ground up to make an impact.", num: "01" },
-  { icon: Palette, title: "UI/UX", description: "Intuitive interfaces with strategic layouts that drive action.", num: "02" },
-  { icon: TrendingUp, title: "Conversion", description: "Data-driven decisions that turn visitors into paying customers.", num: "03" },
-  { icon: Smartphone, title: "Responsive", description: "Pixel-perfect on every screen—desktop, tablet, and mobile.", num: "04" },
-  { icon: Search, title: "SEO", description: "Built-in search optimization so you get found organically.", num: "05" },
-  { icon: Zap, title: "Performance", description: "Lightning-fast speeds that keep visitors engaged longer.", num: "06" },
+  { icon: Globe, title: "Web Design", description: "Custom websites engineered to convert visitors into paying customers — not just look pretty.", num: "01" },
+  { icon: Palette, title: "UI/UX Strategy", description: "Layouts backed by psychology research — guiding eyes exactly where they need to go.", num: "02" },
+  { icon: TrendingUp, title: "Conversion Rate", description: "Data-driven tweaks that have increased client leads by an average of 3x.", num: "03" },
+  { icon: Smartphone, title: "Responsive Build", description: "60% of your traffic is mobile. We make every pixel count on every screen.", num: "04" },
+  { icon: Search, title: "SEO Foundation", description: "Built-in optimization so Google sends you free customers on autopilot.", num: "05" },
+  { icon: Zap, title: "Speed & Performance", description: "Sub-2-second load times. Because every extra second costs you 7% in conversions.", num: "06" },
 ];
 
 const containerVariants = {
@@ -37,14 +37,16 @@ const ServicesSection = () => {
           <div>
             <div className="flex items-center gap-4 mb-4">
               <div className="editorial-line" />
-              <span className="text-primary text-xs font-medium uppercase tracking-[0.3em]">What I Do</span>
+              <span className="text-primary text-xs font-medium uppercase tracking-[0.3em]">What We Do</span>
             </div>
             <h2 className="font-display text-4xl md:text-5xl font-black tracking-tighter">
-              Services
+              Not just websites.
+              <br />
+              <span className="gradient-text">Revenue machines.</span>
             </h2>
           </div>
           <p className="text-muted-foreground text-base max-w-sm">
-            End-to-end web solutions designed to help your business dominate online.
+            Every decision is backed by data and psychology. Here's how we turn clicks into customers.
           </p>
         </motion.div>
 
@@ -73,17 +75,19 @@ const ServicesSection = () => {
                     >
                       <service.icon className="w-5 h-5 text-primary" />
                     </motion.div>
-                    <span className="font-display text-3xl font-black text-border/60 group-hover:text-primary/15 transition-colors duration-300">
+                    <span className="font-display text-3xl font-black text-border/60 group-hover:text-primary/15 transition-colors duration-300 mono-text">
                       {service.num}
                     </span>
                   </div>
 
-                  <h3 className="font-display text-xl font-bold mb-2 tracking-tight">
+                  <h3 className="font-display text-xl font-bold mb-2 tracking-tight group-hover:text-foreground transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-4">
                     {service.description}
                   </p>
+                  
+                  <ArrowUpRight className="w-4 h-4 text-muted-foreground/30 group-hover:text-primary transition-colors duration-300" />
                 </motion.div>
               </InteractiveCard>
             </motion.div>

@@ -5,8 +5,8 @@ import { Float, MeshDistortMaterial } from "@react-three/drei";
 import { useRef } from "react";
 import * as THREE from "three";
 
-const PRIMARY = "#00d4ff";
-const ACCENT = "#f5a623";
+const PRIMARY = "#00e68a";
+const ACCENT = "#f0a830";
 
 const SplashSphere = () => {
   const meshRef = useRef<THREE.Mesh>(null);
@@ -79,7 +79,7 @@ const SplashScreen = ({ onComplete }: { onComplete: () => void }) => {
             animate={{ opacity: [0, 0.5, 0.3] }}
             transition={{ duration: 2, times: [0, 0.5, 1] }}
             style={{
-              background: `radial-gradient(circle at center, hsl(185 100% 50% / 0.1) 0%, transparent 60%)`,
+              background: `radial-gradient(circle at center, hsl(160 100% 45% / 0.1) 0%, transparent 60%)`,
             }}
           />
 
@@ -101,7 +101,7 @@ const SplashScreen = ({ onComplete }: { onComplete: () => void }) => {
               transition={{ duration: 0.5, delay: 0.3 }}
             >
               <p className="text-muted-foreground text-sm tracking-[0.4em] uppercase mt-4">
-                Digital Experiences
+                Websites That Convert
               </p>
             </motion.div>
 
