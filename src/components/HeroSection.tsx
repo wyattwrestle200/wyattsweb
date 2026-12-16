@@ -3,7 +3,6 @@ import { ArrowRight, Shield, Clock, TrendingUp } from "lucide-react";
 import { Link } from "react-router-dom";
 import AnimatedButton from "./AnimatedButton";
 import HeroScene from "./HeroScene";
-import { useEffect, useState } from "react";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -22,28 +21,11 @@ const itemVariants = {
   },
 };
 
-/* Social proof counter — anchoring bias */
-const useCountUp = (end: number, duration = 2000) => {
-  const [count, setCount] = useState(0);
-  useEffect(() => {
-    let start = 0;
-    const increment = end / (duration / 16);
-    const timer = setInterval(() => {
-      start += increment;
-      if (start >= end) { setCount(end); clearInterval(timer); }
-      else setCount(Math.floor(start));
-    }, 16);
-    return () => clearInterval(timer);
-  }, [end, duration]);
-  return count;
-};
-
 const HeroSection = () => {
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const followers = useCountUp(19000, 2500);
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
@@ -58,7 +40,7 @@ const HeroSection = () => {
           animate="visible"
           className="max-w-5xl"
         >
-          {/* Urgency + Social proof badge — scarcity principle */}
+          {/* Services badge */}
           <motion.div variants={itemVariants} className="flex items-center gap-3 mb-8">
             <motion.div
               className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/20 bg-primary/5"
@@ -67,7 +49,7 @@ const HeroSection = () => {
             >
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
               <span className="text-[11px] font-medium text-primary tracking-wide">
-                {followers.toLocaleString()}+ businesses trust us
+                Websites · Social media · AI help
               </span>
             </motion.div>
           </motion.div>
@@ -87,8 +69,8 @@ const HeroSection = () => {
             variants={itemVariants}
             className="text-base md:text-lg text-muted-foreground max-w-lg mb-8 leading-relaxed"
           >
-            Every day without a conversion-optimized website, potential customers
-            choose your competitors. We fix that.
+            Every day without a modern website and an active social page, customers
+            pick your competitors. I build both for local businesses in Westchester.
           </motion.p>
 
           {/* CTA row — primary action visually dominant */}
@@ -102,7 +84,7 @@ const HeroSection = () => {
             </AnimatedButton>
             <Link to="/portfolio">
               <AnimatedButton variant="heroOutline" size="xl">
-                See Results
+                See Example Designs
               </AnimatedButton>
             </Link>
           </motion.div>
@@ -113,9 +95,9 @@ const HeroSection = () => {
             className="flex flex-wrap gap-6 mb-16"
           >
             {[
-              { icon: Shield, text: "100% Satisfaction Guarantee" },
+              { icon: Shield, text: "Free Website & Social Audit" },
               { icon: Clock, text: "48hr Response Time" },
-              { icon: TrendingUp, text: "Avg. 3x More Leads" },
+              { icon: TrendingUp, text: "Based in Westchester, NY" },
             ].map((item, i) => (
               <motion.div
                 key={i}
@@ -136,9 +118,9 @@ const HeroSection = () => {
             className="flex gap-0 border-t border-border/40"
           >
             {[
-              { value: "19K+", label: "Followers" },
-              { value: "2+", label: "Years" },
-              { value: "100%", label: "Satisfaction" },
+              { value: "Web", label: "Design & Redesign" },
+              { value: "Social", label: "Media Management" },
+              { value: "AI", label: "Tools Setup" },
             ].map((stat, index) => (
               <motion.div
                 key={index}

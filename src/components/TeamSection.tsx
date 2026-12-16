@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { Linkedin, Crown } from "lucide-react";
 import wyattPhoto from "@/assets/wyatt-photo.jpeg";
-import apolloPhoto from "@/assets/apollo-photo.jpeg";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -17,16 +16,9 @@ const team = [
   {
     name: "Wyatt Gierer",
     photo: wyattPhoto,
-    role: "CEO",
-    bio: "Detail-oriented senior at John Jay Cross River High School, passionate about helping businesses elevate their online presence. Designs clean, modern websites using strategic design and proven psychological principles to attract and convert customers. Grew a social media account from 0 to 19K followers in 2 years.",
+    role: "Founder",
+    bio: "College freshman from North Salem, NY who builds websites and runs social media for local businesses. Grew a TikTok account to 16K followers and 800K+ likes, filming and editing every video himself in CapCut. Manages the Instagram for Open Stable Foundation, and ran a 200-person consumer survey on marketing trends as an intern at a beverage startup.",
     linkedin: "https://www.linkedin.com/in/wyattjgierer",
-  },
-  {
-    name: "Apollo Alvarez",
-    photo: apolloPhoto,
-    role: undefined,
-    bio: "A motivated and hardworking senior at Walter Panas High School. Brings experience in customer service, strong communication skills, and a growing passion for motor mechanics. Seeking opportunities to further develop technical abilities while contributing positively to a team-oriented workplace.",
-    linkedin: undefined,
   },
 ];
 
@@ -45,13 +37,13 @@ const TeamSection = () => {
         >
           <div className="flex items-center gap-4 mb-4">
             <div className="editorial-line" />
-            <span className="text-primary text-xs font-medium uppercase tracking-[0.3em]">Our Team</span>
+            <span className="text-primary text-xs font-medium uppercase tracking-[0.3em]">Who You'll Work With</span>
           </div>
           <h2 className="font-display text-4xl md:text-5xl font-black mb-4 tracking-tighter">
-            Meet the <span className="gradient-text">team</span>
+            Meet <span className="gradient-text">Wyatt</span>
           </h2>
           <p className="text-muted-foreground text-base">
-            The people behind your next great website.
+            You work directly with me, from the first call to launch day.
           </p>
         </motion.div>
 
@@ -60,7 +52,7 @@ const TeamSection = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-2 gap-6 w-full"
+          className="w-full max-w-sm"
         >
           {team.map((member) => (
             <motion.div key={member.name} variants={itemVariants} className="group relative">
@@ -82,7 +74,7 @@ const TeamSection = () => {
               <div className="flex items-center gap-3 mb-2">
                 <h3 className="font-display text-xl font-bold tracking-tight flex items-center gap-2">
                   {member.name}
-                  {member.role === "CEO" && <Crown className="w-4 h-4 text-primary" />}
+                  {member.role === "Founder" && <Crown className="w-4 h-4 text-primary" />}
                 </h3>
                 {member.linkedin && (
                   <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">

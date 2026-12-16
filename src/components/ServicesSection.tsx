@@ -1,14 +1,14 @@
 import { motion } from "framer-motion";
-import { Globe, Palette, TrendingUp, Smartphone, Search, Zap, ArrowUpRight } from "lucide-react";
+import { Globe, RefreshCw, Instagram, Video, MapPin, Sparkles, ArrowUpRight } from "lucide-react";
 import InteractiveCard from "./InteractiveCard";
 
 const services = [
-  { icon: Globe, title: "Web Design", description: "Custom websites engineered to convert visitors into paying customers — not just look pretty.", num: "01" },
-  { icon: Palette, title: "UI/UX Strategy", description: "Layouts backed by psychology research — guiding eyes exactly where they need to go.", num: "02" },
-  { icon: TrendingUp, title: "Conversion Rate", description: "Data-driven tweaks that have increased client leads by an average of 3x.", num: "03" },
-  { icon: Smartphone, title: "Responsive Build", description: "60% of your traffic is mobile. We make every pixel count on every screen.", num: "04" },
-  { icon: Search, title: "SEO Foundation", description: "Built-in optimization so Google sends you free customers on autopilot.", num: "05" },
-  { icon: Zap, title: "Speed & Performance", description: "Sub-2-second load times. Because every extra second costs you 7% in conversions.", num: "06" },
+  { icon: Globe, title: "New Websites", description: "No website yet? I design and build a clean, fast site that tells customers who you are and how to reach you.", num: "01" },
+  { icon: RefreshCw, title: "Website Redesigns", description: "Outdated or hard to use on a phone? I rebuild it so it looks current and turns visitors into calls and bookings.", num: "02" },
+  { icon: Instagram, title: "Social Media Management", description: "I run your Instagram, Facebook and TikTok: planning, posting, captions and replying, so your page stays active.", num: "03" },
+  { icon: Video, title: "Short-Form Video", description: "Reels and TikToks shot and edited for your business, using what I learned growing my own TikTok.", num: "04" },
+  { icon: MapPin, title: "Local Search", description: "Google Business Profile and on-site SEO so people nearby find you when they search.", num: "05" },
+  { icon: Sparkles, title: "AI Tools Setup", description: "Simple AI tools for everyday tasks like answering common questions, drafting emails and booking.", num: "06" },
 ];
 
 const containerVariants = {
@@ -37,16 +37,16 @@ const ServicesSection = () => {
           <div>
             <div className="flex items-center gap-4 mb-4">
               <div className="editorial-line" />
-              <span className="text-primary text-xs font-medium uppercase tracking-[0.3em]">What We Do</span>
+              <span className="text-primary text-xs font-medium uppercase tracking-[0.3em]">What I Do</span>
             </div>
             <h2 className="font-display text-4xl md:text-5xl font-black tracking-tighter">
-              Not just websites.
+              Websites and social media
               <br />
-              <span className="gradient-text">Revenue machines.</span>
+              <span className="gradient-text">that bring in customers.</span>
             </h2>
           </div>
           <p className="text-muted-foreground text-base max-w-sm">
-            Every decision is backed by data and psychology. Here's how we turn clicks into customers.
+            Everything a local business needs to look good online, from one person you can actually reach.
           </p>
         </motion.div>
 

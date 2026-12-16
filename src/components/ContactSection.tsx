@@ -33,7 +33,7 @@ const ContactSection = () => {
             Ready to stop <span className="gradient-text">losing leads?</span>
           </h2>
           <p className="text-muted-foreground text-base">
-            Book a free website audit. We'll show you exactly what's costing you customers — no strings attached.
+            Book a free audit of your website and social pages. I'll show you what's costing you customers, no strings attached.
           </p>
           {/* Reciprocity + low commitment */}
           <div className="flex items-center gap-4 mt-4 text-xs text-muted-foreground">
@@ -99,9 +99,9 @@ const ContactSection = () => {
               <h4 className="font-display text-lg font-bold mb-6 tracking-tight">How it works</h4>
               <div className="space-y-5">
                 {[
-                  { num: "01", title: "Free Audit", desc: "We analyze your current site and competitors" },
-                  { num: "02", title: "Custom Strategy", desc: "A design plan tailored to your goals" },
-                  { num: "03", title: "Launch & Grow", desc: "Your site goes live and starts converting" },
+                  { num: "01", title: "Free Audit", desc: "I look at your website, social pages and competitors" },
+                  { num: "02", title: "Custom Plan", desc: "A plan for your site and social, built around your goals" },
+                  { num: "03", title: "Launch & Grow", desc: "Your site goes live and your pages stay active" },
                 ].map((step) => (
                   <div key={step.num} className="flex items-start gap-4">
                     <span className="font-display text-2xl font-black gradient-text leading-none mono-text">{step.num}</span>

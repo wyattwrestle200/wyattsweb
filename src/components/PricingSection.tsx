@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Check, ArrowRight, Users } from "lucide-react";
+import { Check, ArrowRight } from "lucide-react";
 import AnimatedButton from "./AnimatedButton";
 import InteractiveCard from "./InteractiveCard";
 
@@ -13,49 +13,41 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
 };
 
-/* Anchoring: higher price first so the second feels like a deal */
 const oneTimePackages = [
   {
-    name: "Business Website",
-    price: "$899",
+    name: "Starter Website",
+    price: "$650",
     period: "one-time",
     anchor: null,
-    description: "For businesses that want to stand out and convert more visitors into customers.",
-    features: ["Everything in Starter", "Up to 10 pages", "Enhanced design & layout", "Conversion-focused structure", "Speed & performance optimization", "5 revisions included"],
+    description: "A clean, professional site for businesses that need to get online.",
+    features: ["3-5 custom pages", "Looks great on phones", "Contact form or booking link", "Basic SEO and Google setup", "2 rounds of changes"],
+    note: "Good for: barbers, gyms, landscapers, restaurants, contractors",
   },
   {
-    name: "Starter Website",
-    price: "$750",
+    name: "Business Website",
+    price: "$799",
     period: "one-time",
-    anchor: "$899",
-    description: "Perfect for small businesses that need a clean, professional online presence.",
-    features: ["3-5 custom pages", "Mobile-friendly & responsive design", "Contact form or booking integration", "Basic SEO setup", "Fast turnaround", "1 revision included"],
-    note: "Ideal for: barbers, gyms, landscapers, restaurants, contractors",
+    anchor: null,
+    description: "A bigger site for businesses that want to stand out and get more calls.",
+    features: ["Everything in Starter", "Up to 8 pages", "Custom design and layout", "Built to turn visitors into calls", "Speed optimization", "4 rounds of changes"],
   },
 ];
 
-/* Decoy effect: middle plan is the rational best choice */
 const monthlyPlans = [
   {
-    name: "Essential Care",
-    price: "$99",
+    name: "Website Care",
+    price: "$79",
     period: "/mo",
-    features: ["Secure hosting", "Website updates & maintenance", "Security monitoring", "Small text/image changes", "Uptime monitoring", "Monthly revisions"],
+    description: "Your site stays online, secure and up to date.",
+    features: ["Hosting", "Updates and security checks", "Small text and photo changes", "Monthly check-in"],
   },
   {
-    name: "Growth Plan",
-    price: "$199",
+    name: "Social Media",
+    price: "$249",
     period: "/mo",
-    description: "Built for businesses that want steady growth online.",
-    features: ["Everything in Essential Care", "Monthly SEO improvements", "Performance optimization", "Analytics & traffic insights", "Content updates (up to 5/mo)"],
+    description: "Your Instagram and Facebook stay active without you thinking about it.",
+    features: ["2 platforms", "12 posts a month", "Captions and scheduling", "Short-form video editing", "Monthly results report"],
     recommended: true,
-  },
-  {
-    name: "Lead Generation",
-    price: "$399",
-    period: "/mo",
-    description: "Best for businesses focused on increasing calls, bookings, and leads.",
-    features: ["Everything in Growth", "Conversion optimization", "Local SEO strategy", "Landing pages for offers/services", "Lead tracking & optimization"],
   },
 ];
 
@@ -80,7 +72,7 @@ const PricingCard = ({ name, price, period, description, features, note, anchor,
       >
         {recommended && (
           <div className="absolute -top-3 left-6 flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-[0.15em]">
-            Best Value
+            New
           </div>
         )}
 
@@ -139,27 +131,16 @@ const PricingSection = () => {
             <div className="editorial-line" />
           </div>
           <h2 className="font-display text-4xl md:text-5xl font-black tracking-tighter mb-4">
-            Invest in results,
+            Simple pricing,
             <br />
-            <span className="gradient-text">not promises</span>
+            <span className="gradient-text">no surprises</span>
           </h2>
           <p className="text-muted-foreground text-base max-w-lg mx-auto">
-            Transparent pricing. No hidden fees. Cancel anytime.
+            No hidden fees. Monthly plans can be canceled anytime.
           </p>
         </motion.div>
 
-        {/* Social proof — bandwagon effect */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="flex items-center justify-center gap-2 mb-12 text-sm text-muted-foreground"
-        >
-          <Users className="w-4 h-4 text-primary/60" />
-          <span>Trusted by local businesses across Westchester County</span>
-        </motion.div>
-
-        {/* One-Time — anchored pricing */}
+        {/* One-time builds */}
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-5">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-2 h-2 rounded-full bg-primary" />
@@ -171,22 +152,22 @@ const PricingSection = () => {
           {oneTimePackages.map((pkg) => <PricingCard key={pkg.name} {...pkg} />)}
         </motion.div>
 
-        {/* Monthly — decoy pricing */}
+        {/* Monthly plans */}
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-5">
           <div className="flex items-center gap-3 mb-3">
             <div className="w-2 h-2 rounded-full bg-accent" />
-            <h3 className="font-display text-xl font-bold">Monthly Management</h3>
+            <h3 className="font-display text-xl font-bold">Monthly Plans</h3>
           </div>
           <p className="text-muted-foreground text-sm mb-6 max-w-md">
-            Your website stays fast, secure, and updated — without you lifting a finger.
+            Keep your website and social pages running while you run your business.
           </p>
         </motion.div>
 
-        <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} className="grid md:grid-cols-3 gap-5 mb-20">
+        <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} className="grid md:grid-cols-2 gap-5 mb-20">
           {monthlyPlans.map((plan) => <PricingCard key={plan.name} {...plan} />)}
         </motion.div>
 
-        {/* Bundle — commitment + value framing */}
+        {/* Website + social bundle */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -198,18 +179,18 @@ const PricingSection = () => {
           <div className="absolute inset-0 border border-primary/15 rounded-lg" />
 
           <div className="relative p-10 md:p-12 text-center">
-            <div className="mono-text text-[11px] text-primary/60 uppercase tracking-[0.3em] mb-3">Save $150+ annually</div>
-            <h3 className="font-display text-2xl md:text-3xl font-black mb-3">Best Value Bundle</h3>
+            <div className="mono-text text-[11px] text-primary/60 uppercase tracking-[0.3em] mb-3">Website + Social</div>
+            <h3 className="font-display text-2xl md:text-3xl font-black mb-3">The Full Package</h3>
             <div className="font-display text-4xl md:text-5xl font-black gradient-text mb-2">
-              $750 <span className="text-xl text-muted-foreground font-normal">setup</span> + $150
+              $650 <span className="text-xl text-muted-foreground font-normal">setup</span> + $299
               <span className="text-xl text-muted-foreground font-normal">/month</span>
             </div>
             <p className="text-muted-foreground text-sm mb-8 max-w-md mx-auto">
-              The fastest way to get online and stay optimized. Most clients choose this.
+              A Starter Website plus Website Care and Social Media, for less than buying them separately.
             </p>
 
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-8">
-              {["Professional website", "Hosting & maintenance", "SEO optimization", "Cancel anytime"].map((feature) => (
+              {["Starter Website", "Hosting & updates", "12 social posts a month", "Cancel anytime"].map((feature) => (
                 <div key={feature} className="flex items-center gap-2 text-sm">
                   <Check className="w-3.5 h-3.5 text-primary" />
                   <span className="text-muted-foreground">{feature}</span>

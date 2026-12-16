@@ -30,19 +30,19 @@ const AboutSection = () => {
             </motion.div>
 
             <motion.h2 variants={itemVariants} className="font-display text-4xl md:text-5xl font-black mb-6 tracking-tighter">
-              Why businesses <span className="gradient-text">choose us</span>
+              Why work <span className="gradient-text">with me</span>
             </motion.h2>
 
             {/* Authority + story — narrative transport */}
             <motion.div variants={itemVariants} className="space-y-4 text-muted-foreground text-base leading-relaxed">
               <p>
-                Most web designers build what looks good. We build what <span className="text-foreground font-medium">works</span>.
-                Every layout, color, and word is placed with intention — using proven psychological
-                principles that guide visitors toward action.
+                Plenty of local businesses have a website from years ago and a social page nobody has posted on
+                in months. I fix both, so customers who look you up see a business that is open, current and
+                easy to <span className="text-foreground font-medium">contact</span>.
               </p>
               <p>
-                We started building at 13, grew a following to <span className="text-foreground font-medium">19,000+</span>,
-                and learned firsthand what makes people click, trust, and buy online.
+                I started building online at 13 and grew a TikTok to <span className="text-foreground font-medium">800K+ likes</span>,
+                editing every video myself. That taught me what makes people stop scrolling, trust a brand and reach out.
               </p>
             </motion.div>
 
@@ -60,10 +60,10 @@ const AboutSection = () => {
             {/* Trust badges — authority principle */}
             <motion.div variants={itemVariants} className="mt-10 flex flex-wrap gap-3">
               {[
-                { icon: Users, label: "19K+ Followers" },
                 { icon: Award, label: "Started at 13" },
-                { icon: Target, label: "Results Driven" },
-                { icon: Shield, label: "100% Guarantee" },
+                { icon: Users, label: "800K+ TikTok Likes" },
+                { icon: Target, label: "Westchester Local" },
+                { icon: Shield, label: "Free First Audit" },
               ].map((item, index) => (
                 <motion.div
                   key={index}
@@ -77,7 +77,7 @@ const AboutSection = () => {
             </motion.div>
           </motion.div>
 
-          {/* Right side — social proof numbers with anchoring */}
+          {/* Right side — what clients get */}
           <motion.div
             initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -86,9 +86,9 @@ const AboutSection = () => {
             className="space-y-6"
           >
             {[
-              { number: "3x", label: "Average increase in leads", detail: "Compared to their old website" },
-              { number: "<2s", label: "Page load times", detail: "Faster than 95% of competitor sites" },
-              { number: "100%", label: "Client satisfaction rate", detail: "We don't stop until you're thrilled" },
+              { number: "Free", label: "Website and social audit", detail: "See what's working and what isn't before you spend anything" },
+              { number: "48hr", label: "Response time", detail: "You'll hear back from me within two days" },
+              { number: "1", label: "Point of contact", detail: "You work with me directly, start to finish" },
             ].map((stat, i) => (
               <motion.div
                 key={i}
