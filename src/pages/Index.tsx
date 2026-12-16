@@ -14,8 +14,14 @@ import SectionReveal from "@/components/SectionReveal";
 import { Toaster } from "@/components/ui/toaster";
 
 const Index = () => {
-  const [showSplash, setShowSplash] = useState(true);
-  const handleSplashComplete = useCallback(() => setShowSplash(false), []);
+  // Show the intro once per visit, not every time someone returns to the homepage
+  const [showSplash, setShowSplash] = useState(
+    () => typeof window === "undefined" || !sessionStorage.getItem("splashSeen")
+  );
+  const handleSplashComplete = useCallback(() => {
+    sessionStorage.setItem("splashSeen", "1");
+    setShowSplash(false);
+  }, []);
 
   return (
     <>

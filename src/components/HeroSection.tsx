@@ -70,7 +70,8 @@ const HeroSection = () => {
             className="text-base md:text-lg text-muted-foreground max-w-lg mb-8 leading-relaxed"
           >
             Every day without a modern website and an active social page, customers
-            pick your competitors. I build both for local businesses in Westchester.
+            pick your competitors. I build websites, run social pages and set up simple
+            AI tools for local businesses in Westchester.
           </motion.p>
 
           {/* CTA row — primary action visually dominant */}

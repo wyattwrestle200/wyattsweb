@@ -46,9 +46,9 @@ const SplashScreen = ({ onComplete }: { onComplete: () => void }) => {
   const [phase, setPhase] = useState(0);
 
   useEffect(() => {
-    const t1 = setTimeout(() => setPhase(1), 800);
-    const t2 = setTimeout(() => setPhase(2), 2200);
-    const t3 = setTimeout(() => onComplete(), 3000);
+    const t1 = setTimeout(() => setPhase(1), 250);
+    const t2 = setTimeout(() => setPhase(2), 650);
+    const t3 = setTimeout(() => onComplete(), 900);
     return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
   }, [onComplete]);
 

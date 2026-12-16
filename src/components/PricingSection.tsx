@@ -31,6 +31,15 @@ const oneTimePackages = [
     description: "A bigger site for businesses that want to stand out and get more calls.",
     features: ["Everything in Starter", "Up to 8 pages", "Custom design and layout", "Built to turn visitors into calls", "Speed optimization", "4 rounds of changes"],
   },
+  {
+    name: "AI Assistant Setup",
+    price: "$399",
+    period: "one-time",
+    anchor: null,
+    description: "Save hours every week. I set up simple AI tools and show you and your staff how to use them.",
+    features: ["Website chat that answers common customer questions", "AI help writing emails, replies and posts", "Online booking or quote requests", "Hands-on training for you and your staff", "2 weeks of follow-up support"],
+    note: "No tech skills needed. Built for owners who want less paperwork.",
+  },
 ];
 
 const monthlyPlans = [
@@ -144,11 +153,11 @@ const PricingSection = () => {
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-5">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-2 h-2 rounded-full bg-primary" />
-            <h3 className="font-display text-xl font-bold">One-Time Build</h3>
+            <h3 className="font-display text-xl font-bold">One-Time Projects</h3>
           </div>
         </motion.div>
 
-        <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} className="grid md:grid-cols-2 gap-5 mb-20">
+        <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-20">
           {oneTimePackages.map((pkg) => <PricingCard key={pkg.name} {...pkg} />)}
         </motion.div>
 
