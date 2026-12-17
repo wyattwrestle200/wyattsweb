@@ -70,10 +70,16 @@ const ContactForm = () => {
       setFormData({ name: "", email: "", phone: "", message: "" });
     } catch (error) {
       console.error("Error sending message:", error);
+      // Fallback: open the visitor's email app with the message filled in,
+      // so no lead is lost if the form service is down.
+      const subject = encodeURIComponent(`Website inquiry from ${formData.name}`);
+      const body = encodeURIComponent(
+        `${formData.message}\n\nName: ${formData.name}\nEmail: ${formData.email}${formData.phone ? `\nPhone: ${formData.phone}` : ""}`
+      );
+      window.location.href = `mailto:wyattswebsites@gmail.com?subject=${subject}&body=${body}`;
       toast({
-        title: "Error",
-        description: "Failed to send message. Please try again or contact me directly.",
-        variant: "destructive",
+        title: "Opening your email app",
+        description: "The form had a hiccup, so your message is ready to send from your email instead.",
       });
     } finally {
       setIsLoading(false);

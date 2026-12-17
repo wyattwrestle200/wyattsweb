@@ -16,43 +16,43 @@ const itemVariants = {
 const oneTimePackages = [
   {
     name: "Starter Website",
-    price: "$650",
+    price: "$499",
     period: "one-time",
     anchor: null,
     description: "A clean, professional site for businesses that need to get online.",
-    features: ["3-5 custom pages", "Looks great on phones", "Contact form or booking link", "Basic SEO and Google setup", "2 rounds of changes"],
-    note: "Good for: barbers, gyms, landscapers, restaurants, contractors",
+    features: ["3-5 custom pages", "Looks great on phones", "Contact form or booking link", "Basic SEO and Google setup", "Connected to your own domain", "2 rounds of changes"],
+    note: "Most freelancers charge $1,000+ for this. Good for barbers, gyms, landscapers, restaurants, contractors.",
   },
   {
     name: "Business Website",
-    price: "$799",
+    price: "$749",
     period: "one-time",
     anchor: null,
     description: "A bigger site for businesses that want to stand out and get more calls.",
-    features: ["Everything in Starter", "Up to 8 pages", "Custom design and layout", "Built to turn visitors into calls", "Speed optimization", "4 rounds of changes"],
+    features: ["Everything in Starter", "Up to 8 pages", "Custom design and layout", "Built to turn visitors into calls", "Speed optimization", "First month of Website Care free", "4 rounds of changes"],
   },
   {
     name: "AI Assistant Setup",
-    price: "$399",
+    price: "$299",
     period: "one-time",
     anchor: null,
     description: "Save hours every week. I set up simple AI tools and show you and your staff how to use them.",
     features: ["Website chat that answers common customer questions", "AI help writing emails, replies and posts", "Online booking or quote requests", "Hands-on training for you and your staff", "2 weeks of follow-up support"],
-    note: "No tech skills needed. Built for owners who want less paperwork.",
+    note: "Agencies often charge $1,500+ for setup. No tech skills needed.",
   },
 ];
 
 const monthlyPlans = [
   {
     name: "Website Care",
-    price: "$79",
+    price: "$49",
     period: "/mo",
     description: "Your site stays online, secure and up to date.",
     features: ["Hosting", "Updates and security checks", "Small text and photo changes", "Monthly check-in"],
   },
   {
     name: "Social Media",
-    price: "$249",
+    price: "$199",
     period: "/mo",
     description: "Your Instagram and Facebook stay active without you thinking about it.",
     features: ["2 platforms", "12 posts a month", "Captions and scheduling", "Short-form video editing", "Monthly results report"],
@@ -145,7 +145,7 @@ const PricingSection = () => {
             <span className="gradient-text">no surprises</span>
           </h2>
           <p className="text-muted-foreground text-base max-w-lg mx-auto">
-            No hidden fees. Monthly plans can be canceled anytime.
+            Free homepage preview before you pay anything. Don't love it? You owe nothing. Monthly plans can be canceled anytime.
           </p>
         </motion.div>
 
@@ -191,7 +191,7 @@ const PricingSection = () => {
             <div className="mono-text text-[11px] text-primary/60 uppercase tracking-[0.3em] mb-3">Website + Social</div>
             <h3 className="font-display text-2xl md:text-3xl font-black mb-3">The Full Package</h3>
             <div className="font-display text-4xl md:text-5xl font-black gradient-text mb-2">
-              $650 <span className="text-xl text-muted-foreground font-normal">setup</span> + $299
+              $499 <span className="text-xl text-muted-foreground font-normal">setup</span> + $229
               <span className="text-xl text-muted-foreground font-normal">/month</span>
             </div>
             <p className="text-muted-foreground text-sm mb-8 max-w-md mx-auto">

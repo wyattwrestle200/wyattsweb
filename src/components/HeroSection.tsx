@@ -96,7 +96,7 @@ const HeroSection = () => {
             className="flex flex-wrap gap-6 mb-16"
           >
             {[
-              { icon: Shield, text: "Free Website & Social Audit" },
+              { icon: Shield, text: "Free Preview, Pay Only If You Love It" },
               { icon: Clock, text: "48hr Response Time" },
               { icon: TrendingUp, text: "Based in Westchester, NY" },
             ].map((item, i) => (
