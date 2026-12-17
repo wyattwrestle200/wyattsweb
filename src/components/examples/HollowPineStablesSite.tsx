@@ -28,9 +28,19 @@ const Landscape = ({ tone }: { tone: "dawn" | "dusk" | "field" }) => {
       ))}
       <rect x="0" y="198" width="400" height="3" fill="#efe6d4" />
       <rect x="0" y="212" width="400" height="3" fill="#efe6d4" />
-      {/* horse */}
-      <g transform="translate(150 150)" fill="#3a2a1f">
-        <path d="M10 30 Q 20 14 50 16 L 74 18 Q 82 4 92 2 L 98 8 L 92 14 Q 94 26 86 30 L 80 30 L 78 52 L 72 52 L 72 34 L 30 36 L 26 54 L 20 54 L 20 36 Q 6 36 4 50 L 0 48 Q 2 32 10 30 Z" />
+      {/* pines */}
+      {[[40, 168, 26], [62, 172, 20], [330, 160, 24], [352, 166, 18], [372, 162, 22]].map(([x, y, h], i) => (
+        <path key={i} d={`M${x} ${y} L${x + h * 0.35} ${y - h} L${x + h * 0.7} ${y} Z`} fill={palette[3]} />
+      ))}
+      {/* barn */}
+      <g transform="translate(232 128)">
+        <path d="M0 22 L10 6 L30 0 L50 6 L60 22 L60 58 L0 58 Z" fill="#8c3b2e" />
+        <path d="M0 22 L10 6 L30 0 L50 6 L60 22" fill="none" stroke="#efe6d4" strokeWidth="2" />
+        <rect x="22" y="34" width="16" height="24" fill="#5e241b" />
+        <path d="M22 34 L38 58 M38 34 L22 58" stroke="#efe6d4" strokeWidth="1.5" />
+        <rect x="25" y="14" width="10" height="9" fill="#efe6d4" />
+        <rect x="60" y="34" width="26" height="24" fill="#7a3327" />
+        <path d="M58 34 L88 34" stroke="#efe6d4" strokeWidth="2" />
       </g>
       <path d="M0 230 L400 225 L400 260 L0 260Z" fill={palette[3]} />
     </svg>

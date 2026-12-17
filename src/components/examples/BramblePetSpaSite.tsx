@@ -37,7 +37,7 @@ const BramblePetSpaSite = () => {
 
       {/* Hero */}
       <section className="container mx-auto px-6 pt-8 pb-20 grid md:grid-cols-2 gap-10 items-center relative">
-        <Paw className="absolute -left-6 top-10 w-24 text-[#ffd8c8] rotate-[-20deg]" />
+        <Paw className="absolute -left-10 bottom-2 w-24 text-[#ffd8c8] rotate-[-20deg]" />
         <Paw className="absolute right-10 -top-2 w-14 text-[#d9f2e6] rotate-[25deg]" />
         <div className="relative z-10">
           <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 bg-[#d9f2e6] text-[#1f7a52] font-bold text-sm px-4 py-1.5 rounded-full mb-6">
