@@ -16,7 +16,7 @@ const itemVariants = {
 const oneTimePackages = [
   {
     name: "Starter Website",
-    price: "$499",
+    price: "$399",
     period: "one-time",
     anchor: null,
     description: "A clean, professional site for businesses that need to get online.",
@@ -25,7 +25,7 @@ const oneTimePackages = [
   },
   {
     name: "Business Website",
-    price: "$749",
+    price: "$499",
     period: "one-time",
     anchor: null,
     description: "A bigger site for businesses that want to stand out and get more calls.",
@@ -33,7 +33,7 @@ const oneTimePackages = [
   },
   {
     name: "AI Assistant Setup",
-    price: "$299",
+    price: "$199",
     period: "one-time",
     anchor: null,
     description: "Save hours every week. I set up simple AI tools and show you and your staff how to use them.",
@@ -45,14 +45,14 @@ const oneTimePackages = [
 const monthlyPlans = [
   {
     name: "Website Care",
-    price: "$49",
+    price: "$39",
     period: "/mo",
     description: "Your site stays online, secure and up to date.",
     features: ["Hosting", "Updates and security checks", "Small text and photo changes", "Monthly check-in"],
   },
   {
     name: "Social Media",
-    price: "$199",
+    price: "$149",
     period: "/mo",
     description: "Your Instagram and Facebook stay active without you thinking about it.",
     features: ["2 platforms", "12 posts a month", "Captions and scheduling", "Short-form video editing", "Monthly results report"],
@@ -191,7 +191,7 @@ const PricingSection = () => {
             <div className="mono-text text-[11px] text-primary/60 uppercase tracking-[0.3em] mb-3">Website + Social</div>
             <h3 className="font-display text-2xl md:text-3xl font-black mb-3">The Full Package</h3>
             <div className="font-display text-4xl md:text-5xl font-black gradient-text mb-2">
-              $499 <span className="text-xl text-muted-foreground font-normal">setup</span> + $229
+              $399 <span className="text-xl text-muted-foreground font-normal">setup</span> + $179
               <span className="text-xl text-muted-foreground font-normal">/month</span>
             </div>
             <p className="text-muted-foreground text-sm mb-8 max-w-md mx-auto">
