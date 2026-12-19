@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Globe, RefreshCw, Instagram, Video, MapPin, Sparkles, ArrowUpRight } from "lucide-react";
+import { Globe, RefreshCw, Instagram, Video, MapPin, Sparkles, MessageSquareText, Star, ArrowUpRight } from "lucide-react";
 import InteractiveCard from "./InteractiveCard";
 
 const services = [
@@ -9,6 +9,8 @@ const services = [
   { icon: Video, title: "Short-Form Video", description: "Reels and TikToks shot and edited for your business, using what I learned growing my own TikTok.", num: "04" },
   { icon: MapPin, title: "Local Search", description: "Google Business Profile and on-site SEO so people nearby find you when they search.", num: "05" },
   { icon: Sparkles, title: "AI Tools Setup", description: "Simple AI tools for everyday tasks like answering common questions, drafting emails and booking.", num: "06" },
+  { icon: MessageSquareText, title: "Missed-Call Text-Back", description: "Can't always pick up? When you miss a call, the caller gets a text from you within a minute with a way to book, so they don't call the next business.", num: "07" },
+  { icon: Star, title: "Google Review Help", description: "I make it easy for happy customers to leave a Google review, and I write a reply to every review so you look great when people search.", num: "08" },
 ];
 
 const containerVariants = {
@@ -55,7 +57,7 @@ const ServicesSection = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-[1px] bg-border/20 rounded-lg overflow-hidden"
+          className="grid md:grid-cols-2 lg:grid-cols-4 gap-[1px] bg-border/20 rounded-lg overflow-hidden"
         >
           {services.map((service) => (
             <motion.div key={service.title} variants={itemVariants} className="group">

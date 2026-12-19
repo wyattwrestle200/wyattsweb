@@ -60,8 +60,27 @@ const monthlyPlans = [
   },
 ];
 
-const PricingCard = ({ name, price, period, description, features, note, anchor, recommended }: {
-  name: string; price: string; period: string; description?: string; features: string[]; note?: string; anchor?: string | null; recommended?: boolean;
+const askPlans = [
+  {
+    name: "Missed-Call Text-Back",
+    price: "Ask",
+    period: "for pricing",
+    cta: "Ask for Pricing",
+    description: "Every missed call gets a friendly text back within a minute, so callers book with you instead of the next business.",
+    features: ["Works with your current phone number", "Text includes your booking link", "Answers common questions", "Texting registration handled for you", "Replies show up in one simple app"],
+  },
+  {
+    name: "Google Review Help",
+    price: "Ask",
+    period: "for pricing",
+    cta: "Ask for Pricing",
+    description: "More reviews from happy customers, and a reply to every review.",
+    features: ["Review link and QR code for your counter", "Ready-to-send review request message", "Replies written for every new review", "You approve replies to bad reviews", "Monthly check of your Google listing"],
+  },
+];
+
+const PricingCard = ({ name, price, period, description, features, note, anchor, recommended, cta }: {
+  name: string; price: string; period: string; description?: string; features: string[]; note?: string; anchor?: string | null; recommended?: boolean; cta?: string;
 }) => {
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
@@ -110,7 +129,7 @@ const PricingCard = ({ name, price, period, description, features, note, anchor,
         {note && <p className="text-xs text-muted-foreground/50 italic mb-5">{note}</p>}
 
         <AnimatedButton variant={recommended ? "hero" : "heroOutline"} size="lg" className="w-full" onClick={scrollToContact}>
-          Get Started <ArrowRight className="w-4 h-4" />
+          {cta ?? "Get Started"} <ArrowRight className="w-4 h-4" />
         </AnimatedButton>
       </motion.div>
     </InteractiveCard>
@@ -174,6 +193,21 @@ const PricingSection = () => {
 
         <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} className="grid md:grid-cols-2 gap-5 mb-20">
           {monthlyPlans.map((plan) => <PricingCard key={plan.name} {...plan} />)}
+        </motion.div>
+
+        {/* Missed calls + reviews */}
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-5">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="w-2 h-2 rounded-full bg-primary" />
+            <h3 className="font-display text-xl font-bold">Never Miss a Customer</h3>
+          </div>
+          <p className="text-muted-foreground text-sm mb-6 max-w-md">
+            Simple AI help that wins back missed calls and gets you more Google reviews. Ask me and I'll quote you for your business.
+          </p>
+        </motion.div>
+
+        <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} className="grid md:grid-cols-2 gap-5 mb-20">
+          {askPlans.map((plan) => <PricingCard key={plan.name} {...plan} />)}
         </motion.div>
 
         {/* Website + social bundle */}
