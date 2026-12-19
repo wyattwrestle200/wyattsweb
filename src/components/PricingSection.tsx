@@ -63,17 +63,17 @@ const monthlyPlans = [
 const askPlans = [
   {
     name: "Missed-Call Text-Back",
-    price: "Ask",
-    period: "for pricing",
-    cta: "Ask for Pricing",
+    price: "$149",
+    period: "setup + $39/mo",
+    note: "The texting app runs about $21/mo, paid to it directly. Cancel anytime.",
     description: "Every missed call gets a friendly text back within a minute, so callers book with you instead of the next business.",
     features: ["Works with your current phone number", "Text includes your booking link", "Answers common questions", "Texting registration handled for you", "Replies show up in one simple app"],
   },
   {
     name: "Google Review Help",
-    price: "Ask",
-    period: "for pricing",
-    cta: "Ask for Pricing",
+    price: "$99",
+    period: "setup + $49/mo",
+    note: "Cancel anytime.",
     description: "More reviews from happy customers, and a reply to every review.",
     features: ["Review link and QR code for your counter", "Ready-to-send review request message", "Replies written for every new review", "You approve replies to bad reviews", "Monthly check of your Google listing"],
   },
@@ -202,7 +202,7 @@ const PricingSection = () => {
             <h3 className="font-display text-xl font-bold">Never Miss a Customer</h3>
           </div>
           <p className="text-muted-foreground text-sm mb-6 max-w-md">
-            Simple AI help that wins back missed calls and gets you more Google reviews. Ask me and I'll quote you for your business.
+            Simple AI help that wins back missed calls and gets you more Google reviews. Get both for $199 setup + $79/mo.
           </p>
         </motion.div>
 
