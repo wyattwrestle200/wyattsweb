@@ -84,7 +84,7 @@ const Index = () => {
               <form className="try" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); }}>
                 <div className="try-name">
                   <label htmlFor="biz" className="sr-only">Your business name</label>
-                  <input id="biz" value={typed} maxLength={26} autoComplete="organization" placeholder="Your business name" onChange={(e) => setTyped(e.target.value)} />
+                  <input id="biz" value={typed} maxLength={26} autoComplete="organization" placeholder="Business name" onChange={(e) => setTyped(e.target.value)} />
                   <SectionLink id="contact" className="btn">Make it real, free</SectionLink>
                 </div>
                 <fieldset>
