@@ -35,7 +35,7 @@ const BellasItalianSite = () => {
       {/* Hero — full-width image with overlay */}
       <section className="relative h-[70vh] min-h-[500px] overflow-hidden">
         <img src={italianHero} alt="Bella's Italian dining" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[hsl(0,20%,6%)] via-[hsl(0,20%,6%/0.6)] to-[hsl(0,20%,6%/0.2)]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[hsl(0,20%,6%)] via-[hsla(0,20%,6%,0.6)] to-[hsla(0,20%,6%,0.2)]" />
         <div className="container mx-auto px-6 relative z-10 h-full flex flex-col justify-end pb-16">
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mb-4">
             <span className="text-[hsl(35,60%,60%)] text-sm tracking-[0.4em] uppercase font-sans">Est. 1987 · Family Recipes · Three Generations</span>
@@ -87,7 +87,7 @@ const BellasItalianSite = () => {
                 <div className="flex items-center gap-3">
                   <span className="text-lg text-[hsl(35,40%,80%)] group-hover:text-[hsl(35,50%,90%)] transition-colors font-sans">{item.name}</span>
                   {item.tag && (
-                    <span className="text-[10px] uppercase tracking-wider text-[hsl(0,55%,55%)] bg-[hsl(0,55%,45%/0.12)] px-2 py-0.5 rounded font-sans font-medium">{item.tag}</span>
+                    <span className="text-[10px] uppercase tracking-wider text-[hsl(0,55%,55%)] bg-[hsla(0,55%,45%,0.12)] px-2 py-0.5 rounded font-sans font-medium">{item.tag}</span>
                   )}
                 </div>
                 <span className="text-[hsl(35,60%,65%)] font-semibold font-sans">{item.price}</span>

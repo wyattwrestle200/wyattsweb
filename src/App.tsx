@@ -1,48 +1,26 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { useState } from "react";
-import { AnimatePresence } from "framer-motion";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, MemoryRouter, Route, Routes } from "react-router-dom";
 import Index from "./pages/Index";
 import Portfolio from "./pages/Portfolio";
-import ExampleSite from "./pages/ExampleSite";
-import DownloadPortfolio from "./pages/DownloadPortfolio";
 import NotFound from "./pages/NotFound";
-import PageTransition from "./components/PageTransition";
 
-const AnimatedRoutes = () => {
-  const location = useLocation();
+const ExampleSite = lazy(() => import("./pages/ExampleSite"));
 
-  return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
+// The standalone preview build has no server behind it, so it keeps routes in memory.
+const Router = import.meta.env.VITE_STANDALONE ? MemoryRouter : BrowserRouter;
+
+const App = () => (
+  <Router>
+    <canvas id="street" aria-hidden="true" />
+    <Suspense fallback={null}>
+      <Routes>
         <Route path="/" element={<Index />} />
-        <Route path="/portfolio" element={<PageTransition><Portfolio /></PageTransition>} />
-        <Route path="/example/:slug" element={<PageTransition><ExampleSite /></PageTransition>} />
-        <Route path="/download-portfolio" element={<PageTransition><DownloadPortfolio /></PageTransition>} />
-        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-        <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
+        <Route path="/portfolio" element={<Portfolio />} />
+        <Route path="/example/:slug" element={<ExampleSite />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
-    </AnimatePresence>
-  );
-};
-
-const App = () => {
-  const [queryClient] = useState(() => new QueryClient());
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <AnimatedRoutes />
-        </BrowserRouter>
-      </TooltipProvider>
-    </QueryClientProvider>
-  );
-};
+    </Suspense>
+  </Router>
+);
 
 export default App;

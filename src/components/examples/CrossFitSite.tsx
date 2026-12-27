@@ -34,8 +34,8 @@ const CrossFitSite = () => {
       {/* Hero — full bleed image with content overlay */}
       <section className="relative h-[75vh] min-h-[550px] overflow-hidden">
         <img src={crossfitHero} alt="CrossFit athletes training" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[hsl(150,30%,4%)] via-[hsl(150,30%,4%/0.7)] to-transparent" />
-        <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-[hsl(150,84%,39%)] via-[hsl(150,84%,39%/0.5)] to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[hsl(150,30%,4%)] via-[hsla(150,30%,4%,0.7)] to-transparent" />
+        <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-[hsl(150,84%,39%)] via-[hsla(150,84%,39%,0.5)] to-transparent" />
         <div className="container mx-auto px-6 relative z-10 h-full flex items-center">
           <div className="max-w-2xl">
             <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-2 mb-8">
@@ -97,7 +97,7 @@ const CrossFitSite = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="flex items-center justify-between bg-[hsl(150,20%,8%)] border border-[hsl(150,20%,13%)] rounded-lg px-5 py-4 cursor-default hover:border-[hsl(150,84%,39%/0.3)] transition-colors"
+                className="flex items-center justify-between bg-[hsl(150,20%,8%)] border border-[hsl(150,20%,13%)] rounded-lg px-5 py-4 cursor-default hover:border-[hsla(150,84%,39%,0.3)] transition-colors"
               >
                 <div className="flex items-center gap-4">
                   <span className="text-sm font-mono text-[hsl(150,84%,45%)] w-16">{cls.time}</span>

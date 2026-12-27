@@ -33,11 +33,11 @@ const CornerBakerySite = () => {
       {/* Hero — warm image with overlay */}
       <section className="relative h-[65vh] min-h-[450px] overflow-hidden">
         <img src={bakeryHero} alt="Freshly baked bread and pastries" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[hsl(330,25%,5%)] via-[hsl(330,25%,5%/0.7)] to-[hsl(330,25%,5%/0.2)]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[hsl(330,25%,5%)] via-[hsla(330,25%,5%,0.7)] to-[hsla(330,25%,5%,0.2)]" />
         <div className="container mx-auto px-6 relative z-10 h-full flex items-center">
           <div className="max-w-xl">
             <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6 }} className="mb-6">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[hsl(330,55%,55%/0.12)] border border-[hsl(330,40%,30%)]">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[hsla(330,55%,55%,0.12)] border border-[hsl(330,40%,30%)]">
                 <Heart className="w-3 h-3 text-[hsl(330,55%,60%)] fill-[hsl(330,55%,60%)]" />
                 <span className="text-xs text-[hsl(330,40%,65%)] font-medium tracking-wide">Baked with love since 2015</span>
               </div>
@@ -90,10 +90,10 @@ const CornerBakerySite = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-[hsl(330,18%,9%)] border border-[hsl(330,15%,16%)] rounded-2xl p-6 cursor-default hover:border-[hsl(330,40%,40%/0.3)] transition-all duration-500 relative overflow-hidden"
+                className="bg-[hsl(330,18%,9%)] border border-[hsl(330,15%,16%)] rounded-2xl p-6 cursor-default hover:border-[hsla(330,40%,40%,0.3)] transition-all duration-500 relative overflow-hidden"
               >
                 <div className="absolute top-3 right-3">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[hsl(330,55%,60%)] bg-[hsl(330,55%,55%/0.12)] px-2.5 py-1 rounded-full">{item.badge}</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[hsl(330,55%,60%)] bg-[hsla(330,55%,55%,0.12)] px-2.5 py-1 rounded-full">{item.badge}</span>
                 </div>
                 <h3 className="font-bold text-[hsl(330,20%,85%)] text-lg mb-1">{item.name}</h3>
                 <p className="text-sm text-[hsl(330,10%,48%)] font-light mb-3">{item.desc}</p>

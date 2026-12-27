@@ -42,7 +42,7 @@ const HudsonAutoSite = () => {
         <div className="absolute top-0 left-0 w-full h-1 bg-[hsl(199,70%,45%)]" />
         <div className="container mx-auto px-6 grid md:grid-cols-2 gap-0 items-center">
           <div className="py-20 md:py-28 relative z-10">
-            <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-[hsl(199,70%,45%/0.12)] mb-8">
+            <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-[hsla(199,70%,45%,0.12)] mb-8">
               <ShieldCheck className="w-4 h-4 text-[hsl(199,70%,50%)]" />
               <span className="text-xs font-bold text-[hsl(199,70%,55%)] uppercase tracking-wider">ASE Certified</span>
             </motion.div>
@@ -60,7 +60,7 @@ const HudsonAutoSite = () => {
           </div>
           <motion.div initial={{ opacity: 0, scale: 1.05 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3, duration: 0.8 }} className="relative h-full min-h-[400px] hidden md:block">
             <img src={autoHero} alt="Professional auto repair shop" className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[hsl(199,30%,6%)] via-[hsl(199,30%,6%/0.3)] to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[hsl(199,30%,6%)] via-[hsla(199,30%,6%,0.3)] to-transparent" />
           </motion.div>
         </div>
       </section>
@@ -91,7 +91,7 @@ const HudsonAutoSite = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="flex items-center gap-4 bg-[hsl(199,20%,8%)] border border-[hsl(199,20%,13%)] rounded-lg px-5 py-4 cursor-default hover:border-[hsl(199,70%,45%/0.3)] transition-colors"
+                className="flex items-center gap-4 bg-[hsl(199,20%,8%)] border border-[hsl(199,20%,13%)] rounded-lg px-5 py-4 cursor-default hover:border-[hsla(199,70%,45%,0.3)] transition-colors"
               >
                 <s.icon className="w-5 h-5 text-[hsl(199,70%,50%)] shrink-0" />
                 <div className="flex-1">

@@ -33,7 +33,7 @@ const SerenitySite = () => {
       {/* Hero — immersive image */}
       <section className="relative h-[70vh] min-h-[500px] overflow-hidden">
         <img src={spaHero} alt="Luxury spa treatment room" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[hsl(270,25%,5%)] via-[hsl(270,25%,5%/0.5)] to-[hsl(270,25%,5%/0.1)]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[hsl(270,25%,5%)] via-[hsla(270,25%,5%,0.5)] to-[hsla(270,25%,5%,0.1)]" />
         <div className="container mx-auto px-6 relative z-10 h-full flex flex-col justify-end pb-16 max-w-2xl mx-auto text-center">
           <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="mb-6">
             <div className="w-16 h-px bg-gradient-to-r from-transparent via-[hsl(270,50%,60%)] to-transparent mx-auto mb-4" />
@@ -68,7 +68,7 @@ const SerenitySite = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-gradient-to-br from-[hsl(270,20%,10%)] to-[hsl(270,20%,8%)] border border-[hsl(270,15%,16%)] rounded-2xl p-7 cursor-default hover:border-[hsl(270,40%,40%/0.3)] transition-all duration-500"
+                className="bg-gradient-to-br from-[hsl(270,20%,10%)] to-[hsl(270,20%,8%)] border border-[hsl(270,15%,16%)] rounded-2xl p-7 cursor-default hover:border-[hsla(270,40%,40%,0.3)] transition-all duration-500"
               >
                 <div className="flex items-start justify-between mb-3">
                   <h3 className="text-lg font-medium text-[hsl(270,20%,85%)]">{t.name}</h3>

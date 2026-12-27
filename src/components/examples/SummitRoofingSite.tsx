@@ -47,7 +47,7 @@ const SummitRoofingSite = () => {
           </div>
           <motion.div initial={{ opacity: 0, scale: 1.05 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3, duration: 0.8 }} className="relative h-full min-h-[400px] hidden md:block">
             <img src={roofingHero} alt="Professional roofer at work" className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[hsl(30,40%,8%)] via-[hsl(30,40%,8%/0.4)] to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[hsl(30,40%,8%)] via-[hsla(30,40%,8%,0.4)] to-transparent" />
           </motion.div>
         </div>
       </section>
@@ -88,9 +88,9 @@ const SummitRoofingSite = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-[hsl(30,20%,10%)] border border-[hsl(30,20%,16%)] rounded-xl p-6 hover:border-[hsl(30,70%,50%/0.3)] transition-colors cursor-default"
+                className="bg-[hsl(30,20%,10%)] border border-[hsl(30,20%,16%)] rounded-xl p-6 hover:border-[hsla(30,70%,50%,0.3)] transition-colors cursor-default"
               >
-                <div className="w-10 h-10 rounded-lg bg-[hsl(30,70%,50%/0.15)] flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-lg bg-[hsla(30,70%,50%,0.15)] flex items-center justify-center mb-4">
                   <s.icon className="w-5 h-5 text-[hsl(30,70%,50%)]" />
                 </div>
                 <h3 className="font-bold text-[hsl(30,10%,88%)] mb-2">{s.title}</h3>

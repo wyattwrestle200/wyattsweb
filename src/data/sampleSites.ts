@@ -1,13 +1,26 @@
-import SummitRoofingSite from "@/components/examples/SummitRoofingSite";
-import BellasItalianSite from "@/components/examples/BellasItalianSite";
-import CrossFitSite from "@/components/examples/CrossFitSite";
-import SerenitySite from "@/components/examples/SerenitySite";
-import HudsonAutoSite from "@/components/examples/HudsonAutoSite";
-import CornerBakerySite from "@/components/examples/CornerBakerySite";
-import OldStoneDeliSite from "@/components/examples/OldStoneDeliSite";
-import RidgelineTreeSite from "@/components/examples/RidgelineTreeSite";
-import BramblePetSpaSite from "@/components/examples/BramblePetSpaSite";
-import HollowPineStablesSite from "@/components/examples/HollowPineStablesSite";
+import { lazy, type ComponentType } from "react";
+import oldStoneDeliImg from "@/assets/site/samples/old-stone-deli.webp";
+import ridgelineTreeImg from "@/assets/site/samples/ridgeline-tree.webp";
+import bramblePetSpaImg from "@/assets/site/samples/bramble-pet-spa.webp";
+import hollowPineStablesImg from "@/assets/site/samples/hollow-pine-stables.webp";
+import bellasItalianImg from "@/assets/site/samples/bellas-italian.webp";
+import summitRoofingImg from "@/assets/site/samples/summit-roofing.webp";
+import cornerBakeryImg from "@/assets/site/samples/corner-bakery.webp";
+import hudsonAutoImg from "@/assets/site/samples/hudson-auto.webp";
+import serenitySpaImg from "@/assets/site/samples/serenity-spa.webp";
+import crossfitHudsonImg from "@/assets/site/samples/crossfit-hudson.webp";
+
+// Each sample loads only when someone opens it.
+const SummitRoofingSite = lazy(() => import("@/components/examples/SummitRoofingSite"));
+const BellasItalianSite = lazy(() => import("@/components/examples/BellasItalianSite"));
+const CrossFitSite = lazy(() => import("@/components/examples/CrossFitSite"));
+const SerenitySite = lazy(() => import("@/components/examples/SerenitySite"));
+const HudsonAutoSite = lazy(() => import("@/components/examples/HudsonAutoSite"));
+const CornerBakerySite = lazy(() => import("@/components/examples/CornerBakerySite"));
+const OldStoneDeliSite = lazy(() => import("@/components/examples/OldStoneDeliSite"));
+const RidgelineTreeSite = lazy(() => import("@/components/examples/RidgelineTreeSite"));
+const BramblePetSpaSite = lazy(() => import("@/components/examples/BramblePetSpaSite"));
+const HollowPineStablesSite = lazy(() => import("@/components/examples/HollowPineStablesSite"));
 
 export interface SampleSite {
   slug: string;
@@ -18,12 +31,17 @@ export interface SampleSite {
   accent: string;
   domain: string;
   featured: boolean;
-  component: React.FC;
+  /** Shorter name for the 3D sign. */
+  sign?: string;
+  /** Screenshot of its homepage (open it with ?preview=1 to retake). */
+  image: string;
+  component: ComponentType;
 }
 
 export const sampleSites: SampleSite[] = [
   {
     slug: "old-stone-deli",
+    sign: "Old Stone Deli",
     name: "Old Stone Deli & Market",
     category: "Deli & Café",
     description: "A neighborhood deli near the train: today's specials board, the full menu, catering trays and a call-ahead button front and center.",
@@ -31,10 +49,11 @@ export const sampleSites: SampleSite[] = [
     accent: "#b3261e",
     domain: "oldstonedeli.com",
     featured: true,
-    component: OldStoneDeliSite,
+    image: oldStoneDeliImg, component: OldStoneDeliSite,
   },
   {
     slug: "ridgeline-tree",
+    sign: "Ridgeline Tree",
     name: "Ridgeline Tree & Landscape",
     category: "Tree Service & Landscaping",
     description: "Bold and built to get the phone ringing: services, a free estimate form, how it works, and the towns the crew covers.",
@@ -42,7 +61,7 @@ export const sampleSites: SampleSite[] = [
     accent: "#a3e635",
     domain: "ridgelinetree.com",
     featured: true,
-    component: RidgelineTreeSite,
+    image: ridgelineTreeImg, component: RidgelineTreeSite,
   },
   {
     slug: "bramble-pet-spa",
@@ -53,7 +72,7 @@ export const sampleSites: SampleSite[] = [
     accent: "#ff8a65",
     domain: "bramblepetspa.com",
     featured: true,
-    component: BramblePetSpaSite,
+    image: bramblePetSpaImg, component: BramblePetSpaSite,
   },
   {
     slug: "hollow-pine-stables",
@@ -64,14 +83,14 @@ export const sampleSites: SampleSite[] = [
     accent: "#c8a96a",
     domain: "hollowpinestables.com",
     featured: true,
-    component: HollowPineStablesSite,
+    image: hollowPineStablesImg, component: HollowPineStablesSite,
   },
-  { slug: "bellas-italian", name: "Bella's Italian Kitchen", category: "Restaurant", description: "Warm restaurant site with menu and reservations.", highlights: [], accent: "#c0392b", domain: "bellasitalian.com", featured: false, component: BellasItalianSite },
-  { slug: "summit-roofing", name: "Summit Roofing Co.", category: "Contractor", description: "Roofing contractor site with services and lead capture.", highlights: [], accent: "#e67e22", domain: "summitroofing.com", featured: false, component: SummitRoofingSite },
-  { slug: "corner-bakery", name: "The Corner Bakery", category: "Bakery", description: "Bakery site with daily specials and custom orders.", highlights: [], accent: "#d6336c", domain: "thecornerbakery.com", featured: false, component: CornerBakerySite },
-  { slug: "hudson-auto", name: "Hudson Auto Repair", category: "Auto Repair", description: "Auto shop site with service scheduling.", highlights: [], accent: "#0ea5e9", domain: "hudsonauto.com", featured: false, component: HudsonAutoSite },
-  { slug: "serenity-spa", name: "Serenity Spa & Wellness", category: "Spa", description: "Spa site with booking and service menu.", highlights: [], accent: "#8b5cf6", domain: "serenityspa.com", featured: false, component: SerenitySite },
-  { slug: "crossfit-hudson", name: "CrossFit Hudson Valley", category: "Fitness", description: "Gym site with class schedule and memberships.", highlights: [], accent: "#22c55e", domain: "crossfithudson.com", featured: false, component: CrossFitSite },
+  { slug: "bellas-italian", name: "Bella's Italian Kitchen", category: "Restaurant", description: "Candlelight up front, then the menu and a way to reserve a table.", highlights: [], accent: "#c0392b", domain: "bellasitalian.com", featured: false, image: bellasItalianImg, component: BellasItalianSite },
+  { slug: "summit-roofing", name: "Summit Roofing Co.", category: "Contractor", description: "Services, recent jobs and a free estimate button that is always in reach.", highlights: [], accent: "#e67e22", domain: "summitroofing.com", featured: false, image: summitRoofingImg, component: SummitRoofingSite },
+  { slug: "corner-bakery", name: "The Corner Bakery", category: "Bakery", description: "What came out of the oven today, plus custom cake orders.", highlights: [], accent: "#d6336c", domain: "thecornerbakery.com", featured: false, image: cornerBakeryImg, component: CornerBakerySite },
+  { slug: "hudson-auto", name: "Hudson Auto Repair", category: "Auto Repair", description: "Upfront prices and a quick way to schedule service.", highlights: [], accent: "#0ea5e9", domain: "hudsonauto.com", featured: false, image: hudsonAutoImg, component: HudsonAutoSite },
+  { slug: "serenity-spa", name: "Serenity Spa & Wellness", category: "Spa", description: "A calm page with treatments, packages and booking.", highlights: [], accent: "#8b5cf6", domain: "serenityspa.com", featured: false, image: serenitySpaImg, component: SerenitySite },
+  { slug: "crossfit-hudson", name: "CrossFit Hudson Valley", category: "Fitness", description: "Class schedule, memberships and a free first class.", highlights: [], accent: "#22c55e", domain: "crossfithudson.com", featured: false, image: crossfitHudsonImg, component: CrossFitSite },
 ];
 
 export const getSampleSite = (slug?: string) => sampleSites.find((s) => s.slug === slug);
